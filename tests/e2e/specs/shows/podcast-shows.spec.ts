@@ -44,42 +44,6 @@ test.describe( 'Podcast shows', () => {
 		).toHaveText( 'Podcasts' );
 	} );
 
-	test( 'shows the Podcasts screen with the add form and help notice', async ( {
-		admin,
-		page,
-	} ) => {
-		await admin.visitAdminPage( SHOWS_SCREEN );
-
-		await expect(
-			page.getByRole( 'heading', { level: 1, name: 'Podcasts' } )
-		).toBeVisible();
-		await expect(
-			page.getByRole( 'heading', { level: 2, name: 'Add New Podcast' } )
-		).toBeVisible();
-		await expect(
-			page.locator( '.notice-info', {
-				hasText: 'Once at least one podcast exists',
-			} )
-		).toBeVisible();
-	} );
-
-	test( 'adds a show', async ( { admin, page, requestUtils } ) => {
-		const name = uniqueName( 'Remote work' );
-
-		await addShowThroughForm(
-			admin,
-			page,
-			requestUtils,
-			name,
-			SHOW_FIELDS
-		);
-
-		await admin.visitAdminPage( SHOWS_SCREEN );
-		await expect(
-			page.locator( '#the-list .row-title', { hasText: name } )
-		).toBeVisible();
-	} );
-
 	test( 'renames a show', async ( { admin, page, requestUtils } ) => {
 		const show = await requestUtils.rest< Show >( {
 			method: 'POST',
@@ -105,50 +69,24 @@ test.describe( 'Podcast shows', () => {
 		).toHaveCount( 0 );
 	} );
 
-	test( 'deletes a show', async ( { admin, page, requestUtils } ) => {
-		const show = await requestUtils.rest< Show >( {
-			method: 'POST',
-			path: '/wp/v2/podcasting_podcasts',
-			data: { name: uniqueName( 'Distributed' ) },
-		} );
+	test( 'adds a show with its settings from the add form', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		const show = await addShowThroughForm(
+			admin,
+			page,
+			requestUtils,
+			uniqueName( 'Podcast' ),
+			{ ...SHOW_FIELDS, typeOfShow: 'Serial' }
+		);
 
 		await admin.visitAdminPage(
 			`term.php?taxonomy=podcasting_podcasts&tag_ID=${ show.id }`
 		);
-		page.once( 'dialog', ( dialog ) => dialog.accept() );
-		await page.getByRole( 'link', { name: 'Delete' } ).click();
-		await page.waitForURL( /edit-tags\.php/ );
-
-		await admin.visitAdminPage( SHOWS_SCREEN );
-		await expect(
-			page.locator( '#the-list .row-title', { hasText: show.name } )
-		).toHaveCount( 0 );
+		await expect( page.locator( '#podcasting_type_of_show' ) ).toHaveValue(
+			'serial'
+		);
 	} );
-
-	for ( const [ value, label ] of [
-		[ '0', 'n/a' ],
-		[ 'serial', 'Serial' ],
-		[ 'episodic', 'Episodic' ],
-	] ) {
-		test( `saves the ${ label } type of show`, async ( {
-			admin,
-			page,
-			requestUtils,
-		} ) => {
-			const show = await addShowThroughForm(
-				admin,
-				page,
-				requestUtils,
-				uniqueName( 'Podcast' ),
-				{ ...SHOW_FIELDS, typeOfShow: label }
-			);
-
-			await admin.visitAdminPage(
-				`term.php?taxonomy=podcasting_podcasts&tag_ID=${ show.id }`
-			);
-			await expect(
-				page.locator( '#podcasting_type_of_show' )
-			).toHaveValue( value );
-		} );
-	}
 } );

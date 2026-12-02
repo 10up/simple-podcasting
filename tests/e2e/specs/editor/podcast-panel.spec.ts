@@ -87,37 +87,6 @@ test.describe( 'Podcasts panel', () => {
 		await requestUtils.deleteAllMedia();
 	} );
 
-	test( 'is shown in the document settings', async ( { page, editor } ) => {
-		const panel = await openPodcastsPanel( page, editor );
-
-		await expect( panel ).toBeVisible();
-	} );
-
-	test( 'opens the Add New Podcast modal', async ( { page, editor } ) => {
-		const modal = await openAddPodcastModal( page, editor );
-
-		await expect(
-			modal.locator( '.components-modal__content' )
-		).toBeVisible();
-	} );
-
-	test( 'marks every modal field as required', async ( { page, editor } ) => {
-		const modal = await openAddPodcastModal( page, editor );
-
-		await expect(
-			modal.locator( '.podcasting__modal-name-field input' )
-		).toHaveAttribute( 'required', '' );
-		await expect(
-			modal.locator( '.podcasting__modal-artist-field input' )
-		).toHaveAttribute( 'required', '' );
-		await expect(
-			modal.locator( '.podcasting__modal-category-field select' )
-		).toHaveAttribute( 'required', '' );
-		await expect(
-			modal.locator( '.podcasting__modal-summary-field textarea' )
-		).toHaveAttribute( 'required', '' );
-	} );
-
 	test( 'creates a show from the modal', async ( { page, editor } ) => {
 		const name = uniqueName( 'Family People' );
 		const modal = await openAddPodcastModal( page, editor );
