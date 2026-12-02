@@ -20,6 +20,7 @@
   "scripts": {
     "start": "wp-scripts start",
     "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js assets/js includes",
     "deploy": "npm install && npm run build",
     "makepot": "wpi18n makepot --domain-path languages --pot-file simple-podcasting.pot --type plugin --main-file simple-podcasting.php --exclude node_modules,tests,docs,vendor",
     "prepare": "husky install",
