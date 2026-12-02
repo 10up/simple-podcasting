@@ -7,7 +7,7 @@ import Edit from './edit';
 import './cite';
 import './time';
 
-registerBlockType('podcasting/podcast-transcript', {
+registerBlockType( 'podcasting/podcast-transcript', {
 	edit: Edit,
 	save: () => <InnerBlocks.Content />,
-});
+} );
