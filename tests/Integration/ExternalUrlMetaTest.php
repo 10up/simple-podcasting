@@ -35,6 +35,13 @@ class ExternalUrlMetaTest extends WP_UnitTestCase {
 	private $requests = array();
 
 	/**
+	 * Temp files the stub wrote downloads to.
+	 *
+	 * @var string[]
+	 */
+	private $downloads = array();
+
+	/**
 	 * Installs the HTTP stub and resets the REST server.
 	 */
 	public function set_up(): void {
@@ -43,6 +50,7 @@ class ExternalUrlMetaTest extends WP_UnitTestCase {
 		$GLOBALS['wp_rest_server'] = null;
 		$this->head_responses      = array();
 		$this->requests            = array();
+		$this->downloads           = array();
 
 		add_filter( 'pre_http_request', array( $this, 'stub_http' ), 10, 3 );
 	}
@@ -83,6 +91,7 @@ class ExternalUrlMetaTest extends WP_UnitTestCase {
 		if ( 'GET' === $args['method'] && ! empty( $args['stream'] ) && isset( $this->head_responses[ $url ] ) ) {
 			// download_url() streams to a temp file; write the fixture there as a real download would.
 			copy( dirname( __DIR__ ) . '/e2e/fixtures/example.mp3', $args['filename'] );
+			$this->downloads[] = $args['filename'];
 
 			return array(
 				'headers'  => array( 'content-type' => 'audio/mpeg' ),
@@ -172,6 +181,86 @@ class ExternalUrlMetaTest extends WP_UnitTestCase {
 			),
 			$response->get_data()
 		);
+		$this->assertSame( array(), $this->requests );
+	}
+
+	/**
+	 * Sends a GET request to the external-url route as the given role.
+	 *
+	 * @param string $role User role.
+	 * @param string $url  URL parameter.
+	 * @return \WP_REST_Response Response.
+	 */
+	private function request_route( string $role, string $url ) {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => $role ) ) );
+
+		$request = new WP_REST_Request( 'GET', '/simple-podcasting/v1/external-url' );
+		$request->set_query_params( array( 'url' => $url ) );
+
+		return rest_do_request( $request );
+	}
+
+	/**
+	 * The downloaded copy of the file is deleted once its details are read.
+	 */
+	public function test_downloaded_copy_is_deleted_after_reading(): void {
+		$url                  = 'https://simple-podcasting.test/correct.mp3';
+		$this->head_responses = array(
+			$url => array(
+				'content-length' => '42000',
+				'content-type'   => 'audio/mpeg',
+			),
+		);
+
+		get_podcast_meta_from_url( $url );
+
+		// download_url() renames the .tmp file after the content type (here .mp3), so check every extension.
+		$this->assertCount( 1, $this->downloads );
+		$this->assertSame( array(), glob( preg_replace( '/\.tmp$/', '', $this->downloads[0] ) . '.*' ) );
+	}
+
+	/**
+	 * Users who can't edit posts are refused, and no URL is fetched or cached.
+	 */
+	public function test_subscriber_is_refused_and_nothing_is_fetched(): void {
+		$url                  = 'https://simple-podcasting.test/correct.mp3';
+		$this->head_responses = array( $url => array( 'content-type' => 'audio/mpeg' ) );
+
+		$response = $this->request_route( 'subscriber', $url );
+
+		$this->assertSame( 403, $response->get_status() );
+		$this->assertSame( array(), $this->requests );
+		$this->assertFalse( get_transient( 'spc_external_url_' . md5( $url ) ) );
+	}
+
+	/**
+	 * Users who can edit posts get the file details, which are then cached.
+	 */
+	public function test_contributor_gets_details_and_they_are_cached(): void {
+		$url                  = 'https://simple-podcasting.test/correct.mp3';
+		$this->head_responses = array(
+			$url => array(
+				'content-length' => '42000',
+				'content-type'   => 'audio/mpeg',
+			),
+		);
+
+		$response = $this->request_route( 'contributor', $url );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertTrue( $response->get_data()['success'] );
+		$this->assertSame( 42000, $response->get_data()['data']['filesize'] );
+		$this->assertSame( $response->get_data()['data'], get_transient( 'spc_external_url_' . md5( $url ) ) );
+	}
+
+	/**
+	 * A value that isn't a URL is rejected without any request.
+	 */
+	public function test_value_that_is_not_a_url_is_rejected_without_fetching(): void {
+		$response = $this->request_route( 'contributor', 'not a url' );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertFalse( $response->get_data()['success'] );
 		$this->assertSame( array(), $this->requests );
 	}
 }
