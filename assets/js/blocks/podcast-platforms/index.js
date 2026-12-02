@@ -10,8 +10,8 @@ import './index.scss';
 /**
  * Register Podcast Platforms block
  */
-export default registerBlockType('podcasting/podcast-platforms', {
-	title: __('Podcast Platforms', 'simple-podcasting'),
+export default registerBlockType( 'podcasting/podcast-platforms', {
+	title: __( 'Podcast Platforms', 'simple-podcasting' ),
 	description: __(
 		'Displays the list of platforms where the selected show is available.',
 		'simple-podcasting'
@@ -39,4 +39,4 @@ export default registerBlockType('podcasting/podcast-platforms', {
 	edit: Edit,
 
 	save: () => null,
-});
+} );

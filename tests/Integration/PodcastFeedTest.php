@@ -1,0 +1,332 @@
+<?php
+/**
+ * Tests the iTunes tags and query changes on a podcast feed.
+ *
+ * @package tenup_podcasting
+ */
+
+namespace tenup_podcasting\Tests\Integration;
+
+use WP_UnitTestCase;
+
+/**
+ * Covers includes/customize-feed.php.
+ *
+ * That file is loaded on parse_query for a podcast feed and adds its hooks at
+ * file scope. WP_UnitTestCase removes those hooks after the first test that
+ * loads it, so these tests call the functions directly on a real podcast feed
+ * request rather than rendering the whole feed through the hooks.
+ */
+class PodcastFeedTest extends WP_UnitTestCase {
+
+	/**
+	 * Podcast show term ID.
+	 *
+	 * @var int
+	 */
+	private $show_id;
+
+	/**
+	 * Creates a show, loads the feed functions and visits the show's feed.
+	 *
+	 * WP_UnitTestCase unregisters every meta key after each test, so the
+	 * episode meta (and its defaults) is registered again first.
+	 */
+	public function set_up(): void {
+		parent::set_up();
+
+		\tenup_podcasting\register_meta();
+
+		$this->show_id = self::factory()->term->create(
+			array(
+				'taxonomy' => 'podcasting_podcasts',
+				'name'     => 'Original Podcast Name',
+			)
+		);
+
+		require_once PODCASTING_PATH . 'includes/customize-feed.php';
+
+		$this->go_to(
+			add_query_arg(
+				array(
+					'feed'                => 'rss2',
+					'podcasting_podcasts' => get_term( $this->show_id )->slug,
+				),
+				home_url( '/' )
+			)
+		);
+	}
+
+	/**
+	 * Creates an episode and makes it the current post in the feed loop.
+	 *
+	 * @param array $post_args Post arguments.
+	 * @param array $meta      Post meta to store.
+	 * @return int Post ID.
+	 */
+	private function set_up_episode( array $post_args = array(), array $meta = array() ): int {
+		$post_id = self::factory()->post->create( $post_args );
+		wp_set_object_terms( $post_id, $this->show_id, 'podcasting_podcasts' );
+
+		foreach ( $meta as $key => $value ) {
+			update_post_meta( $post_id, $key, $value );
+		}
+
+		$GLOBALS['post'] = get_post( $post_id );
+		setup_postdata( $GLOBALS['post'] );
+
+		return $post_id;
+	}
+
+	/**
+	 * Renders the iTunes tags for the current episode.
+	 *
+	 * @return string Feed item output.
+	 */
+	private function render_feed_item(): string {
+		ob_start();
+		\tenup_podcasting\feed_item();
+		return ob_get_clean();
+	}
+
+	/**
+	 * The current term is the queried show on its feed, and nothing elsewhere.
+	 */
+	public function test_get_the_term_is_the_show_only_on_its_feed(): void {
+		$this->assertSame( $this->show_id, \tenup_podcasting\get_the_term()->term_id );
+
+		$this->go_to( home_url( '/' ) );
+
+		$this->assertFalse( \tenup_podcasting\get_the_term() );
+	}
+
+	/**
+	 * The feed excerpt is emptied when the episode has no excerpt or content to build one from.
+	 */
+	public function test_feed_excerpt_is_empty_only_when_episode_has_no_excerpt(): void {
+		$this->set_up_episode(
+			array(
+				'post_excerpt' => '',
+				'post_content' => '',
+			)
+		);
+		$this->assertSame( '', \tenup_podcasting\empty_rss_excerpt( 'Non-empty' ) );
+
+		$this->set_up_episode( array( 'post_excerpt' => 'excerpt' ) );
+		$this->assertSame( 'Non-empty', \tenup_podcasting\empty_rss_excerpt( 'Non-empty' ) );
+	}
+
+	/**
+	 * The feed title can be filtered and the filter receives the show.
+	 */
+	public function test_feed_title_can_be_filtered(): void {
+		add_filter(
+			'simple_podcasting_feed_title',
+			static function ( $title, $term ) {
+				return 'Filtered ' . $title . ' for ' . $term->name;
+			},
+			10,
+			2
+		);
+
+		$this->assertSame( 'Filtered Podcast Title for Original Podcast Name', \tenup_podcasting\bloginfo_rss_name( 'Podcast Title' ) );
+	}
+
+	/**
+	 * No iTunes tags are printed outside a show feed.
+	 */
+	public function test_feed_item_prints_nothing_outside_a_show_feed(): void {
+		$this->go_to( home_url( '/' ) );
+		$this->set_up_episode();
+
+		ob_start();
+		$result = \tenup_podcasting\feed_item();
+		$output = ob_get_clean();
+
+		$this->assertFalse( $result );
+		$this->assertSame( '', $output );
+	}
+
+	/**
+	 * Site talent name, default explicit, episode image and excerpt subtitle.
+	 */
+	public function test_feed_item_with_site_talent_image_and_excerpt(): void {
+		update_option( 'podcasting_talent_name', 'Talent from settings' );
+		update_term_meta( $this->show_id, 'podcasting_explicit', '' );
+		$post_id = $this->set_up_episode(
+			array( 'post_excerpt' => 'Post Excerpt' ),
+			array(
+				'podcast_explicit'       => '',
+				'podcast_captioned'      => '',
+				'podcast_duration'       => '',
+				'podcast_season_number'  => '',
+				'podcast_episode_number' => '',
+				'podcast_episode_type'   => '',
+			)
+		);
+		$image_id = self::factory()->attachment->create_upload_object( dirname( __DIR__ ) . '/e2e/fixtures/example.jpg', $post_id );
+		set_post_thumbnail( $post_id, $image_id );
+		$image_url = wp_get_attachment_image_src( $image_id, 'post-thumbnail' )[0];
+
+		$output = $this->render_feed_item();
+
+		$this->assertStringContainsString( '<itunes:author>Talent from settings</itunes:author>', $output );
+		$this->assertStringContainsString( '<itunes:explicit>no</itunes:explicit>', $output );
+		$this->assertStringNotContainsString( 'isClosedCaptioned', $output );
+		$this->assertStringContainsString( "<itunes:image href='" . esc_url( $image_url ) . "' />", $output );
+		$this->assertStringContainsString( '<itunes:subtitle>Post Excerpt</itunes:subtitle>', $output );
+		$this->assertStringNotContainsString( '<itunes:duration>', $output );
+		$this->assertStringNotContainsString( 'season', $output );
+		$this->assertStringNotContainsString( '<itunes:episode>', $output );
+		$this->assertStringNotContainsString( 'episodeType', $output );
+	}
+
+	/**
+	 * Post author fallback, episode-level settings and a subtitle trimmed to ten words.
+	 */
+	public function test_feed_item_with_episode_settings_and_long_excerpt(): void {
+		$author_id = self::factory()->user->create( array( 'display_name' => 'Post Author' ) );
+		$this->set_up_episode(
+			array(
+				'post_author'  => $author_id,
+				'post_excerpt' => 'Very Long Post Excerpt Very Long Post Excerpt Very Long Post Excerpt Very Long Post Excerpt',
+			),
+			array(
+				'podcast_explicit'       => 'yes',
+				'podcast_captioned'      => '1',
+				'podcast_duration'       => '1:23',
+				'podcast_season_number'  => '2',
+				'podcast_episode_number' => '4',
+				'podcast_episode_type'   => 'full',
+			)
+		);
+
+		$output = $this->render_feed_item();
+
+		$this->assertStringContainsString( '<itunes:author>Post Author</itunes:author>', $output );
+		$this->assertStringContainsString( '<itunes:explicit>yes</itunes:explicit>', $output );
+		$this->assertStringContainsString( '<itunes:isClosedCaptioned>Yes</itunes:isClosedCaptioned>', $output );
+		$this->assertStringNotContainsString( '<itunes:image', $output );
+		$this->assertStringContainsString( '<itunes:subtitle>Very Long Post Excerpt Very Long Post Excerpt Very Long&#8230;</itunes:subtitle>', $output );
+		$this->assertStringContainsString( '<itunes:duration>1:23</itunes:duration>', $output );
+		$this->assertStringContainsString( '<itunes:season>2</itunes:season>', $output );
+		$this->assertStringContainsString( '<itunes:episode>4</itunes:episode>', $output );
+		$this->assertStringContainsString( '<itunes:episodeType>full</itunes:episodeType>', $output );
+	}
+
+	/**
+	 * Explicit rating and subtitle fall back to the show settings.
+	 */
+	public function test_feed_item_falls_back_to_show_settings(): void {
+		$author_id = self::factory()->user->create( array( 'display_name' => 'Post Author' ) );
+		update_term_meta( $this->show_id, 'podcasting_explicit', 'clean' );
+		update_term_meta( $this->show_id, 'podcasting_summary', 'Summary from plugin settings' );
+		$this->set_up_episode(
+			array(
+				'post_author'  => $author_id,
+				'post_excerpt' => '',
+			),
+			array(
+				'podcast_explicit'  => '',
+				'podcast_captioned' => '1',
+				'podcast_duration'  => '1:23',
+			)
+		);
+
+		$output = $this->render_feed_item();
+
+		$this->assertStringContainsString( '<itunes:author>Post Author</itunes:author>', $output );
+		$this->assertStringContainsString( '<itunes:explicit>clean</itunes:explicit>', $output );
+		$this->assertStringContainsString( '<itunes:isClosedCaptioned>Yes</itunes:isClosedCaptioned>', $output );
+		$this->assertStringNotContainsString( '<itunes:image', $output );
+		$this->assertStringContainsString( '<itunes:subtitle>Summary from plugin settings</itunes:subtitle>', $output );
+		$this->assertStringContainsString( '<itunes:duration>1:23</itunes:duration>', $output );
+	}
+
+	/**
+	 * Without a core enclosure, the enclosure is built from the episode meta.
+	 */
+	public function test_feed_item_prints_enclosure_from_episode_meta(): void {
+		$this->set_up_episode(
+			array(),
+			array(
+				'podcast_url'      => 'http://example.com/media.mp3',
+				'podcast_filesize' => '42000',
+				'podcast_mime'     => 'audio/mpeg',
+			)
+		);
+
+		$output = $this->render_feed_item();
+
+		// Quote style and attribute order differ by WordPress version, so check each attribute.
+		$this->assertSame( 1, preg_match( '#<enclosure\b[^>]*/>#', $output, $enclosure ), 'No self-closed enclosure element.' );
+		$this->assertMatchesRegularExpression( '#\burl=([\'"])http://example\.com/media\.mp3\g{1}#', $enclosure[0] );
+		$this->assertMatchesRegularExpression( '#\blength=([\'"])42000\g{1}#', $enclosure[0] );
+		$this->assertMatchesRegularExpression( '#\btype=([\'"])audio/mpeg\g{1}#', $enclosure[0] );
+	}
+
+	/**
+	 * Renders the channel-level iTunes tags for the show.
+	 *
+	 * @return string Feed head output.
+	 */
+	private function render_feed_head(): string {
+		ob_start();
+		\tenup_podcasting\feed_head();
+		return ob_get_clean();
+	}
+
+	/**
+	 * The channel tags come from the show settings.
+	 */
+	public function test_channel_tags_come_from_show_settings(): void {
+		$image_id = self::factory()->attachment->create_upload_object( dirname( __DIR__ ) . '/e2e/fixtures/example.jpg' );
+		$settings = array(
+			'podcasting_subtitle'     => 'Show subtitle',
+			'podcasting_talent_name'  => 'Person Doe',
+			'podcasting_email'        => 'show@example.org',
+			'podcasting_copyright'    => '2026 Example Media',
+			'podcasting_explicit'     => 'clean',
+			'podcasting_image'        => $image_id,
+			'podcasting_keywords'     => 'food, cooking',
+			'podcasting_type_of_show' => 'serial',
+			'podcasting_category_1'   => 'arts:food',
+			'podcasting_category_2'   => 'business',
+		);
+		foreach ( $settings as $key => $value ) {
+			update_term_meta( $this->show_id, $key, $value );
+		}
+
+		$output = $this->render_feed_head();
+
+		$this->assertStringContainsString( '<itunes:subtitle>Show subtitle</itunes:subtitle>', $output );
+		$this->assertStringContainsString( '<itunes:author>Person Doe</itunes:author>', $output );
+		$this->assertStringContainsString( '<itunes:owner><itunes:name>Person Doe</itunes:name>', $output );
+		$this->assertStringContainsString( '<itunes:email>show@example.org</itunes:email>', $output );
+		$this->assertStringContainsString( '<copyright>2026 Example Media</copyright>', $output );
+		$this->assertStringContainsString( '<itunes:explicit>clean</itunes:explicit>', $output );
+		$this->assertStringContainsString( "<itunes:image href='" . esc_url( wp_get_attachment_url( $image_id ) ) . "' />", $output );
+		$this->assertStringContainsString( '<itunes:keywords>food, cooking</itunes:keywords>', $output );
+		$this->assertStringContainsString( '<itunes:type>serial</itunes:type>', $output );
+		$this->assertStringContainsString( "<itunes:category text=\"Arts\">\n\t<itunes:category text=\"Food\" />\n</itunes:category>", $output );
+		$this->assertStringContainsString( '<itunes:category text="Business" />', $output );
+	}
+
+	/**
+	 * Without show settings, the channel falls back to the site details and safe defaults.
+	 */
+	public function test_channel_tags_fall_back_without_show_settings(): void {
+		update_option( 'blogdescription', 'Site tagline' );
+		update_option( 'admin_email', 'admin@example.org' );
+		update_term_meta( $this->show_id, 'podcasting_type_of_show', '0' );
+
+		$output = $this->render_feed_head();
+
+		$this->assertStringContainsString( '<itunes:subtitle>Site tagline</itunes:subtitle>', $output );
+		$this->assertStringContainsString( '<itunes:email>admin@example.org</itunes:email>', $output );
+		$this->assertStringContainsString( '<itunes:explicit>no</itunes:explicit>', $output );
+		$this->assertStringNotContainsString( '<itunes:type>', $output );
+		$this->assertStringNotContainsString( '<itunes:author>', $output );
+		$this->assertStringNotContainsString( '<itunes:category', $output );
+	}
+}

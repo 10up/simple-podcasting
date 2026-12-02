@@ -294,23 +294,11 @@ function display_rss_enclosure( $post ) {
 	$podcast_mime     = get_post_meta( $post->ID, 'podcast_mime', true );
 
 	if ( ! empty( $podcast_url ) ) {
-		$enclosure = "<enclosure url='" .
-		esc_url( str_replace( 'https://', 'http://', $podcast_url ) ) .
-		"' length='" .
-		esc_attr( $podcast_filesize ) .
-		"' type='" .
-		esc_attr( $podcast_mime ) .
-		"' />\n";
-
-		echo wp_kses(
-			$enclosure,
-			array(
-				'enclosure' => array(
-					'url'    => array(),
-					'length' => array(),
-					'type'   => array(),
-				),
-			)
+		printf(
+			"<enclosure url=\"%s\" length=\"%s\" type=\"%s\" />\n",
+			esc_url( str_replace( 'https://', 'http://', $podcast_url ) ),
+			esc_attr( $podcast_filesize ),
+			esc_attr( $podcast_mime )
 		);
 	}
 }
