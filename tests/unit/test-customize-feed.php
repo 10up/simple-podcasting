@@ -149,7 +149,6 @@ class CustomizeFeedTests extends TestCase {
 
 		\WP_Mock::passthruFunction( 'get_post_thumbnail_id' );
 		\WP_Mock::passthruFunction( 'wp_strip_all_tags' );
-		\WP_Mock::passthruFunction( 'wp_kses' );
 
 		\WP_Mock::userFunction( 'has_excerpt' )
 			->andReturn( isset( $post->excerpt ) );
@@ -322,7 +321,7 @@ class CustomizeFeedTests extends TestCase {
 				'term_meta'     => array(),
 				'filters'       => false,
 				'expected'      => array(
-					'Enclosure' => '/<enclosure url=\'http:\/\/example.com\/media.mp3\' length=\'42000\' type=\'audio\/mpeg\' \/>/',
+					'Enclosure' => '/<enclosure url="http:\/\/example.com\/media.mp3" length="42000" type="audio\/mpeg" \/>/',
 				),
 			),
 		);
