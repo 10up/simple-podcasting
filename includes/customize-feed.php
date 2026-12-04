@@ -10,10 +10,14 @@ namespace tenup_podcasting;
 use function tenup_podcasting\transcripts\get_transcript_link_from_post;
 
 /**
- * Add an itunes podcasting header.
+ * Add the iTunes and Podcasting 2.0 namespaces to the feed.
+ *
+ * The `podcast` namespace is required by the `<podcast:transcript>` element,
+ * otherwise the feed is not well-formed XML.
  */
 function xmlns() {
-	echo "\n\t" . 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"' . "\n";
+	echo "\n\t" . 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"';
+	echo "\n\t" . 'xmlns:podcast="https://podcastindex.org/namespace/1.0"' . "\n";
 }
 add_action( 'rss2_ns', __NAMESPACE__ . '\xmlns' );
 
