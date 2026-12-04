@@ -23,6 +23,15 @@ class CustomizeFeedTests extends TestCase {
 		\WP_Mock::tearDown();
 	}
 
+	public function test_xmlns_declares_itunes_and_podcast_namespaces() {
+		ob_start();
+		tenup_podcasting\xmlns();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"', $output );
+		$this->assertStringContainsString( 'xmlns:podcast="https://podcastindex.org/namespace/1.0"', $output );
+	}
+
 	public function test_get_the_term() {
 		$empty_object          = new stdClass();
 		$empty_object->term_id = false;
@@ -149,7 +158,6 @@ class CustomizeFeedTests extends TestCase {
 
 		\WP_Mock::passthruFunction( 'get_post_thumbnail_id' );
 		\WP_Mock::passthruFunction( 'wp_strip_all_tags' );
-		\WP_Mock::passthruFunction( 'wp_kses' );
 
 		\WP_Mock::userFunction( 'has_excerpt' )
 			->andReturn( isset( $post->excerpt ) );
@@ -322,7 +330,7 @@ class CustomizeFeedTests extends TestCase {
 				'term_meta'     => array(),
 				'filters'       => false,
 				'expected'      => array(
-					'Enclosure' => '/<enclosure url=\'http:\/\/example.com\/media.mp3\' length=\'42000\' type=\'audio\/mpeg\' \/>/',
+					'Enclosure' => '/<enclosure url="http:\/\/example.com\/media.mp3" length="42000" type="audio\/mpeg" \/>/',
 				),
 			),
 		);
