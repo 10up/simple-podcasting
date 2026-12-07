@@ -91,6 +91,21 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The feed declares every namespace its elements use.
+	 *
+	 * Items print `<podcast:transcript>`, so the feed is not well-formed XML
+	 * without the `podcast` namespace.
+	 */
+	public function test_xmlns_declares_itunes_and_podcast_namespaces(): void {
+		ob_start();
+		\tenup_podcasting\xmlns();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"', $output );
+		$this->assertStringContainsString( 'xmlns:podcast="https://podcastindex.org/namespace/1.0"', $output );
+	}
+
+	/**
 	 * The current term is the queried show on its feed, and nothing elsewhere.
 	 */
 	public function test_get_the_term_is_the_show_only_on_its_feed(): void {
@@ -268,11 +283,8 @@ class PodcastFeedTest extends WP_UnitTestCase {
 
 		$output = $this->render_feed_item();
 
-		// Quote style and attribute order differ by WordPress version, so check each attribute.
-		$this->assertSame( 1, preg_match( '#<enclosure\b[^>]*/>#', $output, $enclosure ), 'No self-closed enclosure element.' );
-		$this->assertMatchesRegularExpression( '#\burl=([\'"])http://example\.com/media\.mp3\g{1}#', $enclosure[0] );
-		$this->assertMatchesRegularExpression( '#\blength=([\'"])42000\g{1}#', $enclosure[0] );
-		$this->assertMatchesRegularExpression( '#\btype=([\'"])audio/mpeg\g{1}#', $enclosure[0] );
+		// The element must stay self-closed or the feed is not well-formed XML.
+		$this->assertStringContainsString( '<enclosure url="http://example.com/media.mp3" length="42000" type="audio/mpeg" />', $output );
 	}
 
 	/**
