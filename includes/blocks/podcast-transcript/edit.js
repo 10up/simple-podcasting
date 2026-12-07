@@ -11,49 +11,50 @@ import { useEffect } from '@wordpress/element';
 import { useEntityProp } from '@wordpress/core-data';
 import { serialize } from '@wordpress/blocks';
 
-const Edit = withSelect((select, { clientId }) => {
+const Edit = withSelect( ( select, { clientId } ) => {
 	return {
-		innerBlocks: select('core/block-editor').getBlocksByClientId(clientId),
+		innerBlocks:
+			select( 'core/block-editor' ).getBlocksByClientId( clientId ),
 	};
-})(({ attributes, setAttributes, isSelected, innerBlocks, clientId }) => {
-	const blockProps = useBlockProps({});
+} )( ( { attributes, setAttributes, isSelected, innerBlocks, clientId } ) => {
+	const blockProps = useBlockProps( {} );
 
 	const postType = useSelect(
-		(select) => select('core/editor').getCurrentPostType(),
+		( select ) => select( 'core/editor' ).getCurrentPostType(),
 		[]
 	);
 
-	const [meta, setMeta] = useEntityProp('postType', postType, 'meta');
+	const [ meta, setMeta ] = useEntityProp( 'postType', postType, 'meta' );
 
-	useEffect(() => {
-		if (innerBlocks.length) {
-			setMeta({
+	useEffect( () => {
+		if ( innerBlocks.length ) {
+			setMeta( {
 				...meta,
-				podcast_transcript: serialize(innerBlocks[0].innerBlocks),
-			});
+				podcast_transcript: serialize( innerBlocks[ 0 ].innerBlocks ),
+			} );
 		}
-	}, [innerBlocks]);
+	}, [ innerBlocks ] );
 
-	const isInnerBlockSelected = useSelect((select) =>
-		select('core/block-editor').hasSelectedInnerBlock(clientId)
+	const isInnerBlockSelected = useSelect( ( select ) =>
+		select( 'core/block-editor' ).hasSelectedInnerBlock( clientId )
 	);
 
-	console.log(isInnerBlockSelected);
+	console.log( isInnerBlockSelected );
 
 	const { display, linkText } = attributes;
 	return (
-		<section {...blockProps}>
-			{(isSelected || isInnerBlockSelected) && (
+		<section { ...blockProps }>
+			{ ( isSelected || isInnerBlockSelected ) && (
 				<>
 					<Card>
 						<CardBody>
 							<RadioControl
-								label={__(
+								label={ __(
 									'Transcript Display',
 									'simple-podcasting'
-								)}
-								selected={display}
-								options={[
+								) }
+								selected={ display }
+								options={ [
 									{
 										label: __(
 											'Display Transcript on Post',
@@ -75,49 +76,51 @@ const Edit = withSelect((select, { clientId }) => {
 										),
 										value: 'none',
 									},
-								]}
-								onChange={(value) =>
-									setAttributes({ display: value })
+								] }
+								onChange={ ( value ) =>
+									setAttributes( { display: value } )
 								}
 							/>
 						</CardBody>
 					</Card>
 					<br />
 				</>
-			)}
+			) }
 
-			{display === 'none' && !isSelected && (
+			{ display === 'none' && ! isSelected && (
 				<Placeholder
 					icon="microphone"
-					label={__('Podcast Transcript', 'simple-podcasting')}
+					label={ __( 'Podcast Transcript', 'simple-podcasting' ) }
 				/>
-			)}
+			) }
 
-			{display === 'link' && (
+			{ display === 'link' && (
 				<RichText
 					tagName="a"
-					value={linkText}
-					onChange={(content) => setAttributes({ linkText: content })}
-					placeholder={__('Transcript Link', 'simple-podcasting')}
-					allowedFormats={[]}
+					value={ linkText }
+					onChange={ ( content ) =>
+						setAttributes( { linkText: content } )
+					}
+					placeholder={ __( 'Transcript Link', 'simple-podcasting' ) }
+					allowedFormats={ [] }
 				/>
-			)}
+			) }
 
-			{(isSelected || isInnerBlockSelected || display === 'post') && (
+			{ ( isSelected || isInnerBlockSelected || display === 'post' ) && (
 				<>
 					<section>
 						<InnerBlocks
-							allowedBlocks={[
+							allowedBlocks={ [
 								'core/paragraph',
 								'podcasting/podcast-transcript-cite',
 								'podcasting/podcast-transcript-time',
-							]}
+							] }
 						/>
 					</section>
 				</>
-			)}
+			) }
 		</section>
 	);
-});
+} );
 
 export default Edit;
