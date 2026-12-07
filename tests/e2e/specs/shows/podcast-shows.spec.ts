@@ -44,6 +44,27 @@ test.describe( 'Podcast shows', () => {
 		).toHaveText( 'Podcasts' );
 	} );
 
+	test( 'names the screen and explains what to do next', async ( {
+		admin,
+		page,
+	} ) => {
+		await admin.visitAdminPage( SHOWS_SCREEN );
+
+		await expect(
+			page.getByRole( 'heading', { level: 1, name: 'Podcasts' } )
+		).toBeVisible();
+		await expect(
+			page.getByRole( 'heading', { level: 2, name: 'Add New Podcast' } )
+		).toBeVisible();
+
+		// Help text added by the plugin after the list table.
+		await expect(
+			page.locator( '.notice-info', {
+				hasText: 'Once at least one podcast exists',
+			} )
+		).toBeVisible();
+	} );
+
 	test( 'renames a show', async ( { admin, page, requestUtils } ) => {
 		const show = await requestUtils.rest< Show >( {
 			method: 'POST',
