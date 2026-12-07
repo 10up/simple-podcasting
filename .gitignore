@@ -34,8 +34,6 @@ Desktop.ini
 
 # E2E testing
 .wp-env.override.json
+.wp-env.test.override.json
 artifacts
-tests/cypress/downloads
-tests/cypress/screenshots
-tests/cypress/videos
-tests/cypress/reports
+tests/.phpunit.result.cache

@@ -1,3 +1,10 @@
 {
-  "plugins": ["."]
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"testsEnvironment": false,
+	"core": null,
+	"plugins": [ "." ],
+	"config": {
+		"WP_DEVELOPMENT_MODE": "plugin",
+		"WP_DEBUG": true
+	}
 }

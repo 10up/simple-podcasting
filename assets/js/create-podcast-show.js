@@ -29,15 +29,15 @@ const DEFAULT_QUERY = {
 	context: 'view',
 };
 
-const CreatePodcastShowModal = ({ isModalOpen, closeModal }) => {
-	const [showName, setShowName] = useState('');
-	const [artistName, setArtistName] = useState('');
-	const [showCategory, setShowCategory] = useState('');
-	const [summary, setSummary] = useState('');
-	const [coverId, setCoverId] = useState(0);
-	const [coverUrl, setCoverUrl] = useState('');
-	const [ajaxInprogress, setAjaxInProgress] = useState(false);
-	const [isPodcastCreated, setIsPodcastCreated] = useState(false);
+const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
+	const [ showName, setShowName ] = useState( '' );
+	const [ artistName, setArtistName ] = useState( '' );
+	const [ showCategory, setShowCategory ] = useState( '' );
+	const [ summary, setSummary ] = useState( '' );
+	const [ coverId, setCoverId ] = useState( 0 );
+	const [ coverUrl, setCoverUrl ] = useState( '' );
+	const [ ajaxInprogress, setAjaxInProgress ] = useState( false );
+	const [ isPodcastCreated, setIsPodcastCreated ] = useState( false );
 
 	const modalStyle = {
 		maxWidth: '645px',
@@ -49,12 +49,12 @@ const CreatePodcastShowModal = ({ isModalOpen, closeModal }) => {
 	};
 
 	const createShow = async () => {
-		setAjaxInProgress(true);
+		setAjaxInProgress( true );
 
 		try {
 			const podcast = await wp.data
-				.dispatch(coreDataStore)
-				.saveEntityRecord('taxonomy', 'podcasting_podcasts', {
+				.dispatch( coreDataStore )
+				.saveEntityRecord( 'taxonomy', 'podcasting_podcasts', {
 					name: showName,
 					meta: {
 						podcasting_summary: summary,
@@ -63,154 +63,157 @@ const CreatePodcastShowModal = ({ isModalOpen, closeModal }) => {
 						podcasting_image_url: coverUrl,
 						podcasting_talent_name: artistName,
 					},
-				});
+				} );
 
-			if (podcast) {
-				setIsPodcastCreated(true);
+			if ( podcast ) {
+				setIsPodcastCreated( true );
 			}
-		} catch (error) {
-			setAjaxInProgress(false);
+		} catch {
+			setAjaxInProgress( false );
 		}
 
-		setAjaxInProgress(false);
+		setAjaxInProgress( false );
 	};
 
-	if (!isModalOpen) {
+	if ( ! isModalOpen ) {
 		return false;
 	}
 
 	const categoriesOptions = Object.keys(
 		podcastingShowPluginVars.categories
-	).map((key) => ({
+	).map( ( key ) => ( {
 		value: key,
-		label: podcastingShowPluginVars.categories[key],
-	}));
+		label: podcastingShowPluginVars.categories[ key ],
+	} ) );
 
 	return (
 		<Modal
 			title={
 				isPodcastCreated
-					? __('Podcast created!', 'simple-podcasting')
-					: __('Add New Podcast', 'simple-podcasting')
+					? __( 'Podcast created!', 'simple-podcasting' )
+					: __( 'Add New Podcast', 'simple-podcasting' )
 			}
-			style={modalStyle}
-			onRequestClose={(event) => {
+			style={ modalStyle }
+			onRequestClose={ ( event ) => {
 				const selectImageBtn = event.target.closest(
 					'.podcasting__select-image-btn'
 				);
 
-				if (selectImageBtn) {
+				if ( selectImageBtn ) {
 					return;
 				}
 				closeModal();
-			}}
+			} }
 		>
-			{isPodcastCreated ? (
+			{ isPodcastCreated ? (
 				<>
 					<Button
 						variant="link"
-						text={__('Add another Podcast', 'simple-podcasting')}
-						onClick={() => {
-							setIsPodcastCreated(false);
-							setShowName('');
-							setShowCategory('');
-							setSummary('');
-							setCoverId(0);
-							setCoverUrl('');
-						}}
+						text={ __(
+							'Add another Podcast',
+							'simple-podcasting'
+						) }
+						onClick={ () => {
+							setIsPodcastCreated( false );
+							setShowName( '' );
+							setShowCategory( '' );
+							setSummary( '' );
+							setCoverId( 0 );
+							setCoverUrl( '' );
+						} }
 					/>
 				</>
 			) : (
 				<>
 					<div
 						className="podcasting__modal-field-row"
-						style={fieldStyle}
+						style={ fieldStyle }
 					>
 						<TextControl
 							className="podcasting__modal-name-field"
-							label={__('Podcast name*', 'simple-podcasting')}
-							help={__(
+							label={ __( 'Podcast name*', 'simple-podcasting' ) }
+							help={ __(
 								'This is the name that listeners will see when searching or subscribing.',
 								'simple-podcasting'
-							)}
-							value={showName}
-							onChange={(val) => setShowName(val)}
+							) }
+							value={ showName }
+							onChange={ ( val ) => setShowName( val ) }
 							required
 						/>
 					</div>
 
 					<div
 						className="podcasting__modal-field-row"
-						style={fieldStyle}
+						style={ fieldStyle }
 					>
 						<TextControl
 							className="podcasting__modal-artist-field"
-							label={__('Artist name*', 'simple-podcasting')}
-							help={__(
+							label={ __( 'Artist name*', 'simple-podcasting' ) }
+							help={ __(
 								'Who’s the artist or author of your podcast show that listeners will see?',
 								'simple-podcasting'
-							)}
-							value={artistName}
-							onChange={(val) => setArtistName(val)}
+							) }
+							value={ artistName }
+							onChange={ ( val ) => setArtistName( val ) }
 							required
 						/>
 					</div>
 
 					<div
 						className="podcasting__modal-field-row"
-						style={fieldStyle}
+						style={ fieldStyle }
 					>
 						<SelectControl
 							className="podcasting__modal-category-field"
-							label={__('Category*', 'simple-podcasting')}
-							help={__(
+							label={ __( 'Category*', 'simple-podcasting' ) }
+							help={ __(
 								'Select the category listeners will use to discover your show when browsing  podcatchers. You can also add subcategories later.',
 								'simple-podcasting'
-							)}
-							options={categoriesOptions}
-							value={showCategory}
-							onChange={(val) => setShowCategory(val)}
+							) }
+							options={ categoriesOptions }
+							value={ showCategory }
+							onChange={ ( val ) => setShowCategory( val ) }
 							required
 						/>
 					</div>
 
 					<div
 						className="podcasting__modal-field-row"
-						style={fieldStyle}
+						style={ fieldStyle }
 					>
 						<TextareaControl
 							className="podcasting__modal-summary-field"
-							label={__('Summary*', 'simple-podcasting')}
-							help={__(
+							label={ __( 'Summary*', 'simple-podcasting' ) }
+							help={ __(
 								'Briefly describe to your listeners what your show is about. (No HTML please.)',
 								'simple-podcasting'
-							)}
-							rows={6}
-							value={summary}
-							onChange={(val) => setSummary(val)}
+							) }
+							rows={ 6 }
+							value={ summary }
+							onChange={ ( val ) => setSummary( val ) }
 							required
 						/>
 					</div>
 
 					<div
 						className="podcasting__modal-field-row"
-						style={fieldStyle}
+						style={ fieldStyle }
 					>
 						<MediaUploadCheck>
 							<MediaUpload
-								onSelect={(media) => {
-									setCoverId(media.id);
-									setCoverUrl(media.url);
-								}}
-								allowedTypes={['image']}
-								value={coverId}
-								render={({ open }) => (
+								onSelect={ ( media ) => {
+									setCoverId( media.id );
+									setCoverUrl( media.url );
+								} }
+								allowedTypes={ [ 'image' ] }
+								value={ coverId }
+								render={ ( { open } ) => (
 									<>
 										<BaseControl
-											label={__(
+											label={ __(
 												'Cover Image*',
 												'simple-podcasting'
-											)}
+											) }
 										/>
 										<Flex justify="normal">
 											<FlexItem>
@@ -228,89 +231,92 @@ const CreatePodcastShowModal = ({ isModalOpen, closeModal }) => {
 																	'simple-podcasting'
 																)
 													}
-													onClick={open}
+													onClick={ open }
 												/>
 											</FlexItem>
-											{coverId ? (
+											{ coverId ? (
 												<FlexItem>
 													<Button
 														className="podcasting__remove-image-btn"
 														variant="secondary"
-														text={__(
+														text={ __(
 															'Remove',
 															'simple-podcasting'
-														)}
+														) }
 														isDestructive
-														onClick={() => {
-															setCoverId(0);
-															setCoverUrl('');
-														}}
+														onClick={ () => {
+															setCoverId( 0 );
+															setCoverUrl( '' );
+														} }
 													/>
 												</FlexItem>
-											) : null}
+											) : null }
 										</Flex>
-										{coverId ? (
+										{ coverId ? (
 											<div
 												className="podcasting-cover-preview"
-												style={{
+												style={ {
 													maxWidth: '256px',
 													marginTop: '1rem',
-												}}
+												} }
 											>
 												<img
-													src={coverUrl}
-													style={{ width: '100%' }}
+													src={ coverUrl }
+													style={ { width: '100%' } }
 												/>
 											</div>
-										) : null}
+										) : null }
 										<BaseControl
-											help={__(
+											help={ __(
 												'Square images are required to properly display within podcatcher apps.Minimum size: 1400 px x 1400 px. Maximum size: 2048 px x 2048 px.',
 												'simple-podcasting'
-											)}
+											) }
 										/>
 									</>
-								)}
+								) }
 							/>
 						</MediaUploadCheck>
 					</div>
 
-					<Flex justify="normal" gap={9}>
+					<Flex justify="normal" gap={ 9 }>
 						<FlexItem>
 							<Button
 								className="podcasting__create-podcast-btn"
 								variant="primary"
-								text={__('Create Podcast', 'simple-podcasting')}
+								text={ __(
+									'Create Podcast',
+									'simple-podcasting'
+								) }
 								disabled={
-									!showName ||
+									! showName ||
 									'' === showCategory ||
-									!artistName ||
-									!summary ||
-									!coverId
+									! artistName ||
+									! summary ||
+									! coverId
 								}
-								onClick={createShow}
-								isBusy={ajaxInprogress}
+								onClick={ createShow }
+								isBusy={ ajaxInprogress }
 							/>
 						</FlexItem>
 						<FlexItem>
 							<Button
 								variant="link"
-								text={__('Cancel', 'simple-podcasting')}
-								onClick={closeModal}
+								text={ __( 'Cancel', 'simple-podcasting' ) }
+								onClick={ closeModal }
 							/>
 						</FlexItem>
 					</Flex>
 				</>
-			)}
+			) }
 		</Modal>
 	);
 };
 
 const CreatePodcastShowPlugin = () => {
 	const { allPodcasts, attachedPodcasts, currentPostId } = useSelect(
-		(select) => {
-			const { getEntityRecords } = select(coreDataStore);
-			const { getCurrentPostId } = select(editorStore);
+		( select ) => {
+			const { getEntityRecords } = select( coreDataStore );
+			const { getCurrentPostId } = select( editorStore );
 
 			return {
 				allPodcasts:
@@ -320,48 +326,48 @@ const CreatePodcastShowPlugin = () => {
 						DEFAULT_QUERY
 					) || [],
 				attachedPodcasts:
-					getEntityRecords('taxonomy', 'podcasting_podcasts', {
+					getEntityRecords( 'taxonomy', 'podcasting_podcasts', {
 						post: getCurrentPostId(),
-					}) || [],
+					} ) || [],
 				currentPostId: getCurrentPostId(),
 			};
 		}
 	);
 
 	// Remove the default 'Podcast' taxonomy panel.
-	useEffect(() => {
-		dispatch(editPostStore).removeEditorPanel(
+	useEffect( () => {
+		dispatch( editPostStore ).removeEditorPanel(
 			'taxonomy-panel-podcasting_podcasts'
 		);
-	}, []);
+	}, [] );
 
-	const [isModalOpen, setIsModalOpen] = useState(false);
-	const openModal = () => setIsModalOpen(true);
-	const closeModal = () => setIsModalOpen(false);
-	const attachedPodcastIds = useSelect((select) => {
-		return select('core/editor').getEditedPostAttribute(
+	const [ isModalOpen, setIsModalOpen ] = useState( false );
+	const openModal = () => setIsModalOpen( true );
+	const closeModal = () => setIsModalOpen( false );
+	const attachedPodcastIds = useSelect( ( select ) => {
+		return select( 'core/editor' ).getEditedPostAttribute(
 			'podcasting_podcasts'
 		);
-	});
+	} );
 
 	/**
 	 * Attaches the podcast term to the current post if selected.
 	 *
 	 * @param {boolean} isChecked If the podcast term checkbox is checked.
-	 * @param {Integer} podcastId The podcast term ID.
+	 * @param {number}  podcastId The podcast term ID.
 	 */
-	function attachPodcastToPost(isChecked, podcastId) {
-		let updatedAttachedPodcastIds = [...attachedPodcastIds, podcastId];
+	function attachPodcastToPost( isChecked, podcastId ) {
+		let updatedAttachedPodcastIds = [ ...attachedPodcastIds, podcastId ];
 
-		if (isChecked) {
-			updatedAttachedPodcastIds = [...attachedPodcastIds, podcastId];
+		if ( isChecked ) {
+			updatedAttachedPodcastIds = [ ...attachedPodcastIds, podcastId ];
 		} else {
 			updatedAttachedPodcastIds = attachedPodcastIds.filter(
-				(currentPodcastId) => currentPodcastId !== podcastId
+				( currentPodcastId ) => currentPodcastId !== podcastId
 			);
 		}
 
-		dispatch(coreDataStore).editEntityRecord(
+		dispatch( coreDataStore ).editEntityRecord(
 			'postType',
 			'post',
 			currentPostId,
@@ -374,39 +380,39 @@ const CreatePodcastShowPlugin = () => {
 	return (
 		<>
 			<PluginDocumentSettingPanel
-				title={__('Podcasts', 'simple-podcasting')}
+				title={ __( 'Podcasts', 'simple-podcasting' ) }
 				className="podcasting__podcast-list"
 			>
-				{allPodcasts.map((item, index) => {
+				{ allPodcasts.map( ( item, index ) => {
 					return (
 						<CheckboxControl
 							className="podcasting__podcast-list-item"
-							key={index}
-							label={item.name}
-							onChange={(isChecked) =>
-								attachPodcastToPost(isChecked, item.id)
+							key={ index }
+							label={ item.name }
+							onChange={ ( isChecked ) =>
+								attachPodcastToPost( isChecked, item.id )
 							}
-							checked={attachedPodcastIds.includes(item.id)}
+							checked={ attachedPodcastIds.includes( item.id ) }
 						/>
 					);
-				})}
+				} ) }
 				<Button
 					variant="link"
-					text={__('Add New Podcast', 'simple-podcasting')}
-					onClick={openModal}
-					style={{ marginTop: '12px' }}
+					text={ __( 'Add New Podcast', 'simple-podcasting' ) }
+					onClick={ openModal }
+					style={ { marginTop: '12px' } }
 					className="podcasting__add-new-podcast"
 				/>
 			</PluginDocumentSettingPanel>
 			<CreatePodcastShowModal
-				isModalOpen={isModalOpen}
-				openModal={openModal}
-				closeModal={closeModal}
+				isModalOpen={ isModalOpen }
+				openModal={ openModal }
+				closeModal={ closeModal }
 			/>
 		</>
 	);
 };
 
-registerPlugin('podcasting-create-podcast-show', {
+registerPlugin( 'podcasting-create-podcast-show', {
 	render: CreatePodcastShowPlugin,
-});
+} );
