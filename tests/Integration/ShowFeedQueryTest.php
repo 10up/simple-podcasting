@@ -7,6 +7,7 @@
 
 namespace tenup_podcasting\Tests\Integration;
 
+use WP_Query;
 use WP_UnitTestCase;
 
 /**
@@ -93,5 +94,26 @@ class ShowFeedQueryTest extends WP_UnitTestCase {
 
 		global $wp_query;
 		$this->assertCount( 2, $wp_query->posts );
+	}
+
+	/**
+	 * A query that isn't a feed keeps the site's own setting.
+	 *
+	 * The hooks in includes/customize-feed.php stay in place for the rest of
+	 * the request once a podcast feed has loaded the file, so the queries that
+	 * run after it pass through pre_get_posts() as well.
+	 */
+	public function test_query_that_is_not_a_feed_is_left_alone(): void {
+		$this->create_show_with_episodes();
+		update_option( 'posts_per_rss', 1 );
+
+		// Loads includes/customize-feed.php and adds its hooks.
+		$this->request_feed();
+		$this->assertSame( 250, $GLOBALS['wp_query']->get( 'posts_per_rss' ) );
+
+		$query = new WP_Query( array( 'post_type' => 'post' ) );
+
+		$this->assertFalse( $query->is_feed() );
+		$this->assertSame( '', $query->get( 'posts_per_rss' ) );
 	}
 }
