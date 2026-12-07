@@ -87,6 +87,24 @@ test.describe( 'Podcasts panel', () => {
 		await requestUtils.deleteAllMedia();
 	} );
 
+	test( 'marks the show details as required', async ( { page, editor } ) => {
+		const modal = await openAddPodcastModal( page, editor );
+
+		const fields = [
+			'.podcasting__modal-name-field input',
+			'.podcasting__modal-artist-field input',
+			'.podcasting__modal-category-field select',
+			'.podcasting__modal-summary-field textarea',
+		];
+
+		for ( const field of fields ) {
+			await expect( modal.locator( field ) ).toHaveJSProperty(
+				'required',
+				true
+			);
+		}
+	} );
+
 	test( 'creates a show from the modal', async ( { page, editor } ) => {
 		const name = uniqueName( 'Family People' );
 		const modal = await openAddPodcastModal( page, editor );
