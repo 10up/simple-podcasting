@@ -7,6 +7,7 @@
 
 namespace tenup_podcasting\Tests\Integration;
 
+use WP_Post;
 use WP_UnitTestCase;
 
 /**
@@ -95,8 +96,17 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	public function test_get_the_term_is_the_show_only_on_its_feed(): void {
 		$this->assertSame( $this->show_id, \tenup_podcasting\get_the_term()->term_id );
 
+		// The home page has no queried object at all.
 		$this->go_to( home_url( '/' ) );
 
+		$this->assertNull( get_queried_object() );
+		$this->assertFalse( \tenup_podcasting\get_the_term() );
+
+		// An episode of the show is a queried object, but it isn't a term.
+		$post_id = $this->set_up_episode();
+		$this->go_to( get_permalink( $post_id ) );
+
+		$this->assertInstanceOf( WP_Post::class, get_queried_object() );
 		$this->assertFalse( \tenup_podcasting\get_the_term() );
 	}
 
