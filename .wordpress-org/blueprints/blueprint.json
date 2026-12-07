@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"landingPage": "\/wp-admin\/admin.php?page=simple-podcasting-onboarding&step=1",
 	"preferredVersions": {
-		"php": "7.4",
+		"php": "8.2",
 		"wp": "latest"
 	},
 	"phpExtensionBundles": ["kitchen-sink"],
