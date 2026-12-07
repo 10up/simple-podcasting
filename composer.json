@@ -14,12 +14,12 @@
     "issues": "https://github.com/10up/simple-podcasting/issues"
   },
   "require": {
-    "php": ">=7.4"
+    "php": ">=8.2"
   },
   "require-dev": {
     "10up/phpcs-composer": "^3.0",
     "phpunit/phpunit": "^9.6",
-    "phpcompatibility/php-compatibility": "dev-develop as 9.99.99",
+    "phpcompatibility/php-compatibility": "10.0.0-alpha2 as 9.99.99",
     "yoast/phpunit-polyfills": "^4.0",
     "wp-phpunit/wp-phpunit": "^7.1"
   },

@@ -35,7 +35,7 @@
   },
   "lint-staged": {
     "*.php": [
-      "./vendor/bin/phpcs --standard=10up-Default --extensions=php --warning-severity=8 -s --runtime-set testVersion 7.4"
+      "./vendor/bin/phpcs --standard=10up-Default --extensions=php --warning-severity=8 -s --runtime-set testVersion 8.2-"
     ],
     "tests/**/*.js": [
       "./node_modules/.bin/wp-scripts format"
