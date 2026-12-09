@@ -18,6 +18,9 @@ All notable changes to this project will be documented in this file, per [the Ke
 - Podcast feeds are valid XML again on WordPress 7.2, which no longer self-closes the episode enclosure tag ([#393](https://github.com/10up/simple-podcasting/pull/393)).
 - Declare the `podcast` namespace so feeds with a transcript are well-formed XML ([#393](https://github.com/10up/simple-podcasting/pull/393)).
 
+### Security
+- Resolves GHSA-xf7r-wxgr-jqgq ([GHSA-xf7r-wxgr-jqgq](https://github.com/10up/simple-podcasting/security/advisories/GHSA-xf7r-wxgr-jqgq)).
+
 ### Developer
 - Change release type from `published` to `released` ([#388](https://github.com/10up/simple-podcasting/pull/388)).
 - Migrate E2E tests from Cypress to Playwright and unit tests from WP_Mock to the WordPress core test suite, add tests for the plugin's rules, and update the development toolchain to Node 26 ([#391](https://github.com/10up/simple-podcasting/pull/391)).

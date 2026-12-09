@@ -144,6 +144,9 @@ Please report security bugs found in the source code of the Simple Podcasting pl
 - Podcast feeds are valid XML again on WordPress 7.2, which no longer self-closes the episode enclosure tag ([#393](https://github.com/10up/simple-podcasting/pull/393)).
 - Declare the `podcast` namespace so feeds with a transcript are well-formed XML ([#393](https://github.com/10up/simple-podcasting/pull/393)).
 
+**Security**
+- Resolves GHSA-xf7r-wxgr-jqgq ([GHSA-xf7r-wxgr-jqgq](https://github.com/10up/simple-podcasting/security/advisories/GHSA-xf7r-wxgr-jqgq)).
+
 = 2.1.0 - 2026-09-17 =
 **Note that this release bumps the WordPress minimum version from 6.8 to 6.9.**
 
