@@ -13,7 +13,7 @@ namespace tenup_podcasting;
  * Both register_meta() and hide_protected_meta_in_rest() work from this list,
  * so a key can not be added to one without the other.
  *
- * @since x.x.x
+ * @since 2.2.0
  *
  * @return array[] Registration arguments, keyed by meta key.
  */
@@ -168,7 +168,7 @@ add_action( 'init', __NAMESPACE__ . '\register_meta' );
  * Used to redact meta without contradicting its registered type, so a number
  * does not become an empty string.
  *
- * @since x.x.x
+ * @since 2.2.0
  *
  * @param array $args A meta key's registration arguments.
  * @return mixed The registered default, or an empty value of the registered type.
@@ -202,7 +202,7 @@ function get_empty_meta_value( $args ) {
  * meta in place, which would otherwise expose the episode's transcript, audio
  * file and details to anyone who can read the REST API.
  *
- * @since x.x.x
+ * @since 2.2.0
  *
  * @param \WP_REST_Response $response The response object.
  * @param \WP_Post          $post     Post object.
@@ -241,7 +241,7 @@ function hide_protected_meta_in_rest( $response, $post, $request ) {
 /**
  * Hook hide_protected_meta_in_rest() into the REST response of a post type.
  *
- * @since x.x.x
+ * @since 2.2.0
  *
  * @param string $post_type The post type name.
  * @return void
@@ -256,7 +256,7 @@ function add_protected_meta_rest_filter( $post_type ) {
  * The meta is registered for every post type, so the filter is too. Post types
  * registered after this runs are covered via the registered_post_type action.
  *
- * @since x.x.x
+ * @since 2.2.0
  */
 function register_protected_meta_rest_filters() {
 	foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $post_type ) {

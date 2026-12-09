@@ -294,7 +294,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	 * it shows each sentinel reaches the output, so that test's absence checks
 	 * can't pass by accident.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_feed_item_outputs_episode_details(): void {
 		$this->set_up_episode_with_every_detail( '' );
@@ -309,7 +309,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	/**
 	 * Nothing is printed for a password-protected episode.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_feed_item_hides_password_protected_episode_details(): void {
 		$this->set_up_episode_with_every_detail( 'secret' );
@@ -333,7 +333,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	 * - test_feed_item_outputs_episode_details
 	 * - test_feed_item_hides_password_protected_episode_details
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @return string[] Sentinel strings, keyed by a description of the detail.
 	 */
@@ -362,7 +362,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	 * - test_feed_item_outputs_episode_details
 	 * - test_feed_item_hides_password_protected_episode_details
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @param string $password The episode's password, or an empty string for none.
 	 * @return void
