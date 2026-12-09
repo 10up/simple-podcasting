@@ -137,6 +137,7 @@ Please report security bugs found in the source code of the Simple Podcasting pl
 - Bump minimum required PHP version from 7.4 to 8.2 ([#392](https://github.com/10up/simple-podcasting/pull/392)).
 - Bump PHP "tested up to" version 8.5 ([#392](https://github.com/10up/simple-podcasting/pull/392)).
 - Bump WordPress "tested up to" version 7.2 ([#393](https://github.com/10up/simple-podcasting/pull/393)).
+- Bump WordPress minimum supported version to 7.0.
 
 **Fixed**
 - Podcast feeds are valid XML again on the latest WordPress development version, which no longer self-closes the episode enclosure tag ([#391](https://github.com/10up/simple-podcasting/pull/391)).
@@ -165,7 +166,7 @@ Please report security bugs found in the source code of the Simple Podcasting pl
 == Upgrade Notice ==
 
 = 2.2.0 =
-This release bumps the PHP minimum from 7.4 to 8.2 and the WordPress minimum from 6.8 to 7.0.
+This release bumps the PHP minimum from 7.4 to 8.2 and the WordPress minimum from 6.9 to 7.0.
 
 = 2.1.0 =
 This includes several security updates. Please update promptly.
