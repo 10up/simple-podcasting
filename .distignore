@@ -3,10 +3,12 @@
 /.github
 /.husky
 /.wordpress-org
+/artifacts
 /assets
 /bin
 /gulp-tasks
 /node_modules
+/release
 /tests
 /vendor
 
@@ -18,6 +20,7 @@
 /composer.lock
 /CONTRIBUTING.md
 /CREDITS.md
+/eslint.config.mjs
 /gulpfile.babel.js
 /LICENSE.md
 /package.json

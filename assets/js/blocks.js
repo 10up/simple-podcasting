@@ -13,8 +13,8 @@ import '../css/podcasting-editor-screen.css';
 /**
  * Register example block
  */
-export default registerBlockType('podcasting/podcast', {
-	title: __('Podcast', 'simple-podcasting'),
+export default registerBlockType( 'podcasting/podcast', {
+	title: __( 'Podcast', 'simple-podcasting' ),
 	description: __(
 		'Insert a podcast episode into a post. To add it to a podcast feed, select a podcast in document settings.',
 		'simple-podcasting'
@@ -125,37 +125,37 @@ export default registerBlockType('podcasting/podcast', {
 		isDocked: {
 			type: 'string',
 			default: 'none',
-			enum: ['none', 'top', 'bottom'],
+			enum: [ 'none', 'top', 'bottom' ],
 		},
 	},
 	transforms,
 
 	edit: Edit,
 
-	save: (props) => {
+	save: ( props ) => {
 		const { id, src, caption } = props.attributes;
 
 		return (
-			<figure className={id ? `podcast-${id}` : null}>
-				{caption && caption.length > 0 && (
+			<figure className={ id ? `podcast-${ id }` : null }>
+				{ caption && caption.length > 0 && (
 					<figcaption className="wp-block-podcasting-podcast__caption">
-						{caption}
+						{ caption }
 					</figcaption>
-				)}
-				<audio controls="controls" src={src} />
+				) }
+				<audio controls="controls" src={ src } />
 			</figure>
 		);
 	},
 	deprecated,
-});
+} );
 
 const VARIATION_NAME = 'podcasting/latest-episode';
 
-registerBlockVariation('core/query', {
+registerBlockVariation( 'core/query', {
 	name: VARIATION_NAME,
 	title: 'Latest Podcast Episode',
 	description: 'Displays the latest podcast episode.',
-	isActive: ['simple-podcasting'],
+	isActive: [ 'simple-podcasting' ],
 	icon: 'microphone',
 	attributes: {
 		namespace: VARIATION_NAME,
@@ -165,7 +165,7 @@ registerBlockVariation('core/query', {
 		},
 	},
 	allowedControls: [],
-	scope: ['inserter'],
+	scope: [ 'inserter' ],
 	innerBlocks: [
 		[
 			'core/post-template',
@@ -175,20 +175,20 @@ registerBlockVariation('core/query', {
 					'core/group',
 					{ className: 'podcasting-latest-episode' },
 					[
-						['core/post-featured-image'],
+						[ 'core/post-featured-image' ],
 						[
 							'core/group',
 							{ className: 'podcasting-latest-episode__content' },
 							[
-								['core/post-title'],
-								['core/post-date'],
-								['core/post-excerpt'],
+								[ 'core/post-title' ],
+								[ 'core/post-date' ],
+								[ 'core/post-excerpt' ],
 							],
 						],
 					],
 				],
 			],
 		],
-		['core/query-no-results'],
+		[ 'core/query-no-results' ],
 	],
-});
+} );

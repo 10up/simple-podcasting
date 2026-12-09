@@ -10,10 +10,14 @@ namespace tenup_podcasting;
 use function tenup_podcasting\transcripts\get_transcript_link_from_post;
 
 /**
- * Add an itunes podcasting header.
+ * Add the iTunes and Podcasting 2.0 namespaces to the feed.
+ *
+ * The `podcast` namespace is required by the `<podcast:transcript>` element,
+ * otherwise the feed is not well-formed XML.
  */
 function xmlns() {
-	echo "\n\t" . 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"' . "\n";
+	echo "\n\t" . 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"';
+	echo "\n\t" . 'xmlns:podcast="https://podcastindex.org/namespace/1.0"' . "\n";
 }
 add_action( 'rss2_ns', __NAMESPACE__ . '\xmlns' );
 
@@ -173,6 +177,11 @@ function feed_item() {
 		return false;
 	}
 
+	// Don't reveal the episode details of a password-protected post.
+	if ( post_password_required( $post ) ) {
+		return false;
+	}
+
 	$feed_item = array(
 		'author'      => get_option( 'podcasting_talent_name' ),
 		'explicit'    => get_post_meta( $post->ID, 'podcast_explicit', true ),
@@ -294,23 +303,11 @@ function display_rss_enclosure( $post ) {
 	$podcast_mime     = get_post_meta( $post->ID, 'podcast_mime', true );
 
 	if ( ! empty( $podcast_url ) ) {
-		$enclosure = "<enclosure url='" .
-		esc_url( str_replace( 'https://', 'http://', $podcast_url ) ) .
-		"' length='" .
-		esc_attr( $podcast_filesize ) .
-		"' type='" .
-		esc_attr( $podcast_mime ) .
-		"' />\n";
-
-		echo wp_kses(
-			$enclosure,
-			array(
-				'enclosure' => array(
-					'url'    => array(),
-					'length' => array(),
-					'type'   => array(),
-				),
-			)
+		printf(
+			"<enclosure url=\"%s\" length=\"%s\" type=\"%s\" />\n",
+			esc_url( str_replace( 'https://', 'http://', $podcast_url ) ),
+			esc_attr( $podcast_filesize ),
+			esc_attr( $podcast_mime )
 		);
 	}
 }
