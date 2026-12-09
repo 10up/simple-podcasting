@@ -2,7 +2,7 @@
 Contributors:      10up, helen, adamsilverstein, jakemgold, jeffpaul, cadic
 Tags:              podcasting, podcast, apple podcasts, episode, season
 Requires PHP:      8.2
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to:      7.2
 Stable tag:        2.2.0
 License:           GPLv2 or later
