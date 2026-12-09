@@ -10,6 +10,7 @@ import {
 	expect,
 	createNewPost,
 	deleteAllShows,
+	getEditorCanvas,
 	openPodcastsPanel,
 	uniqueName,
 	AUDIO_FIXTURE,
@@ -40,14 +41,12 @@ test.describe( 'Podcast block', () => {
 			data: { name: uniqueName( 'Remote work' ) },
 		} );
 
-		const canvas = await createNewPost(
-			admin,
-			editor,
-			page,
-			'Test episode'
-		);
+		await createNewPost( admin, editor, page, 'Test episode' );
 		await editor.insertBlock( { name: 'podcasting/podcast' } );
 
+		// WordPress 7.0 drops the editor-canvas iframe once the post holds a
+		// block below API version 3, so find the canvas after inserting it.
+		const canvas = await getEditorCanvas( page );
 		const block = canvas.locator( '.wp-block-podcasting-podcast' );
 		await block
 			.locator( 'input[type="file"]' )

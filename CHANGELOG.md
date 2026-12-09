@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+## [2.2.0] - 2026-12-09
+**Note that this release bumps the PHP minimum supported version from 7.4 to 8.2 and the WordPress minimum supported version from 6.9 to 7.0.**
+
+### Changed
+- Bump minimum required PHP version from 7.4 to 8.2 ([#392](https://github.com/10up/simple-podcasting/pull/392)).
+- Bump PHP "tested up to" version 8.5 ([#392](https://github.com/10up/simple-podcasting/pull/392)).
+- Bump WordPress "tested up to" version 7.2 ([#393](https://github.com/10up/simple-podcasting/pull/393)).
+- Bump WordPress minimum supported version to 7.0.
+
+### Fixed
+- Podcast feeds are valid XML again on the latest WordPress development version, which no longer self-closes the episode enclosure tag ([#391](https://github.com/10up/simple-podcasting/pull/391)).
+- Podcast feeds are valid XML again on WordPress 7.2, which no longer self-closes the episode enclosure tag ([#393](https://github.com/10up/simple-podcasting/pull/393)).
+- Declare the `podcast` namespace so feeds with a transcript are well-formed XML ([#393](https://github.com/10up/simple-podcasting/pull/393)).
+
+### Security
+- Resolves GHSA-xf7r-wxgr-jqgq ([GHSA-xf7r-wxgr-jqgq](https://github.com/10up/simple-podcasting/security/advisories/GHSA-xf7r-wxgr-jqgq)).
+
+### Developer
+- Change release type from `published` to `released` ([#388](https://github.com/10up/simple-podcasting/pull/388)).
+- Migrate E2E tests from Cypress to Playwright and unit tests from WP_Mock to the WordPress core test suite, add tests for the plugin's rules, and update the development toolchain to Node 26 ([#391](https://github.com/10up/simple-podcasting/pull/391)).
+- Bump `brace-expansion` from 1.1.18 to 1.1.22 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `cross-spawn` from 7.0.6 to 7.1.2 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `fast-uri` from 3.1.6 to 3.1.9 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `isomorphic-git` from 1.37.6 to 1.44.19 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `markdown-it` from 14.3.2 to 14.3.3 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `postcss-selector-parser` from 7.1.5 to 7.2.1 and from 6.1.4 to 6.1.6 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+- Bump `serialize-javascript` from 6.0.2 to 7.1.5 ([#394](https://github.com/10up/simple-podcasting/pull/394)).
+
 ## [2.1.0] - 2026-09-17
 **Note that this release bumps the WordPress minimum version from 6.8 to 6.9.**
 
@@ -366,6 +394,7 @@ All notable changes to this project will be documented in this file, per [the Ke
 - Initial plugin release.
 
 [Unreleased]: https://github.com/10up/simple-podcasting/compare/trunk...develop
+[2.2.0]: https://github.com/10up/simple-podcasting/compare/2.1.0...2.2.0
 [2.1.0]: https://github.com/10up/simple-podcasting/compare/2.0.0...2.1.0
 [2.0.0]: https://github.com/10up/simple-podcasting/compare/1.9.1...2.0.0
 [1.9.1]: https://github.com/10up/simple-podcasting/compare/1.9.0...1.9.1

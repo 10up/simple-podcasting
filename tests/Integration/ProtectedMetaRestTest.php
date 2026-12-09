@@ -33,7 +33,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 * each test, so the meta is registered again and the server is rebuilt to
 	 * fire rest_api_init, which adds the REST filters.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function set_up(): void {
 		parent::set_up();
@@ -55,7 +55,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * Resets the REST server after each test.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function tear_down(): void {
 		$GLOBALS['wp_rest_server'] = null;
@@ -71,7 +71,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 * are listed in full. Adding a key without deciding what it is redacted to
 	 * fails this test rather than leaking.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_rest_redacts_every_registered_key_of_a_protected_post(): void {
 		$meta = array( self::UNRELATED_META_KEY => 'sentinel-unrelated' );
@@ -114,7 +114,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * The meta of a post without a password is left alone.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_rest_keeps_meta_of_an_unprotected_post(): void {
 		$post_id = $this->create_episode( '', $this->get_episode_meta() );
@@ -125,7 +125,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * The meta is shown to a request carrying the correct password.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_rest_keeps_meta_when_the_password_is_given(): void {
 		$post_id = $this->create_episode( 'secret', $this->get_episode_meta() );
@@ -139,7 +139,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * The meta is shown to an editor requesting the post in the edit context.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_rest_keeps_meta_for_an_editor_in_the_edit_context(): void {
 		$post_id = $this->create_episode( 'secret', $this->get_episode_meta() );
@@ -157,7 +157,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 * get_post_type_object() returns null then, so there is no controller to ask
 	 * about access and the filter should fail closed rather than error.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_hide_protected_meta_in_rest_redacts_when_post_type_is_unregistered(): void {
 		// A real post, so post_password_required() can load it, then given a type that isn't registered.
@@ -178,7 +178,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * The empty value used to redact each type of registered meta.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @dataProvider data_get_empty_meta_value
 	 *
@@ -192,7 +192,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * Data provider for test_get_empty_meta_value.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @return array[] Test data.
 	 */
@@ -227,7 +227,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 * Ties the list the REST filter works from to the meta actually registered,
 	 * so the two can't drift apart.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 */
 	public function test_register_meta_registers_every_listed_key(): void {
 		$registered = get_registered_meta_keys( 'post' );
@@ -245,7 +245,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 * - test_rest_keeps_meta_when_the_password_is_given
 	 * - test_rest_keeps_meta_for_an_editor_in_the_edit_context
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @return array Meta values, keyed by meta key.
 	 */
@@ -260,7 +260,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * Asserts the response shows the meta from get_episode_meta() unchanged.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @param WP_REST_Response $response The REST response.
 	 * @param string           $message  The failure message.
@@ -278,7 +278,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	 *
 	 * The response lists meta in registration order, which the tests don't control.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @param WP_REST_Response $response The REST response.
 	 * @param array            $expected The expected meta, keyed by meta key.
@@ -293,7 +293,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * Creates a published post with the given password and meta.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @param string $password The post password, or an empty string for none.
 	 * @param array  $meta     Meta values, keyed by meta key.
@@ -312,7 +312,7 @@ class ProtectedMetaRestTest extends WP_UnitTestCase {
 	/**
 	 * Sends a GET request for a post to the core posts endpoint.
 	 *
-	 * @since x.x.x
+	 * @since 2.2.0
 	 *
 	 * @param int   $post_id Post ID.
 	 * @param array $params  Query parameters.

@@ -139,6 +139,9 @@ export async function selectFirstLibraryImage( page: Page ) {
  *
  * With this plugin active, WordPress 6.9 renders the post editor's blocks
  * in the page, while 7.1 and trunk render them in the editor-canvas iframe.
+ * 7.0 starts in the iframe but leaves it once the post holds a block below
+ * API version 3, such as the Podcast block, so call this again after
+ * inserting one.
  *
  * @param page Page holding the editor.
  */
