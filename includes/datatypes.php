@@ -8,123 +8,87 @@
 namespace tenup_podcasting;
 
 /**
- * Register the post meta to be associated with podcasts.
+ * The post meta the plugin registers.
+ *
+ * Both register_meta() and hide_protected_meta_in_rest() work from this list,
+ * so a key can not be added to one without the other.
+ *
+ * @since x.x.x
+ *
+ * @return array[] Registration arguments, keyed by meta key.
  */
-function register_meta() {
-	\register_meta(
-		'post',
-		'podcast_url',
-		array(
+function get_registered_post_meta() {
+	return array(
+		'podcast_url'            => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_explicit',
-		array(
+		),
+		'podcast_explicit'       => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
 			'default'      => 'no',
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_captioned',
-		array(
+		),
+		'podcast_captioned'      => array(
 			'show_in_rest' => true,
 			'type'         => 'boolean',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_duration',
-		array(
+		),
+		'podcast_duration'       => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_filesize',
-		array(
+		),
+		'podcast_filesize'       => array(
 			'show_in_rest' => true,
 			'type'         => 'number',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_mime',
-		array(
+		),
+		'podcast_mime'           => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'enclosure',
-		array(
+		),
+		'enclosure'              => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_season_number',
-		array(
+		),
+		'podcast_season_number'  => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_episode_number',
-		array(
+		),
+		'podcast_episode_number' => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_episode_type',
-		array(
+		),
+		'podcast_episode_type'   => array(
 			'show_in_rest' => true,
 			'type'         => 'string',
 			'single'       => true,
 			'default'      => 'none',
-		)
-	);
-
-	\register_meta(
-		'post',
-		'podcast_transcript',
-		array(
+		),
+		'podcast_transcript'     => array(
 			'show_in_rest'      => true,
 			'type'              => 'string',
 			'single'            => true,
 			'sanitize_callback' => function ( $val ) {
 				return wp_kses_post( $val );
 			},
-		)
+		),
 	);
+}
+
+/**
+ * Register the post meta to be associated with podcasts.
+ */
+function register_meta() {
+	foreach ( get_registered_post_meta() as $meta_key => $args ) {
+		\register_meta( 'post', $meta_key, $args );
+	}
 
 	\register_term_meta(
 		'podcasting_podcasts',
@@ -197,6 +161,111 @@ function register_meta() {
 	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_meta' );
+
+/**
+ * The value core returns for a meta key with nothing stored against it.
+ *
+ * Used to redact meta without contradicting its registered type, so a number
+ * does not become an empty string.
+ *
+ * @since x.x.x
+ *
+ * @param array $args A meta key's registration arguments.
+ * @return mixed The registered default, or an empty value of the registered type.
+ */
+function get_empty_meta_value( $args ) {
+	if ( isset( $args['default'] ) ) {
+		return $args['default'];
+	}
+
+	$type = isset( $args['type'] ) ? $args['type'] : 'string';
+
+	switch ( $type ) {
+		case 'boolean':
+			return false;
+		case 'integer':
+		case 'number':
+			return 0;
+		case 'array':
+			return array();
+		case 'object':
+			return new \stdClass();
+		default:
+			return '';
+	}
+}
+
+/**
+ * Hide the plugin's post meta for password-protected posts in REST responses.
+ *
+ * Core redacts the content of a password-protected post but leaves registered
+ * meta in place, which would otherwise expose the episode's transcript, audio
+ * file and details to anyone who can read the REST API.
+ *
+ * @since x.x.x
+ *
+ * @param \WP_REST_Response $response The response object.
+ * @param \WP_Post          $post     Post object.
+ * @param \WP_REST_Request  $request  Request object.
+ * @return \WP_REST_Response
+ */
+function hide_protected_meta_in_rest( $response, $post, $request ) {
+	$data = $response->get_data();
+
+	if ( empty( $data['meta'] ) || ! post_password_required( $post ) ) {
+		return $response;
+	}
+
+	// Same access check core uses for the post content.
+	$post_type_object = get_post_type_object( $post->post_type );
+
+	if ( $post_type_object instanceof \WP_Post_Type ) {
+		$controller = $post_type_object->get_rest_controller();
+
+		if ( $controller instanceof \WP_REST_Posts_Controller && $controller->can_access_password_content( $post, $request ) ) {
+			return $response;
+		}
+	}
+
+	foreach ( get_registered_post_meta() as $meta_key => $args ) {
+		if ( isset( $data['meta'][ $meta_key ] ) ) {
+			$data['meta'][ $meta_key ] = get_empty_meta_value( $args );
+		}
+	}
+
+	$response->set_data( $data );
+
+	return $response;
+}
+
+/**
+ * Hook hide_protected_meta_in_rest() into the REST response of a post type.
+ *
+ * @since x.x.x
+ *
+ * @param string $post_type The post type name.
+ * @return void
+ */
+function add_protected_meta_rest_filter( $post_type ) {
+	add_filter( "rest_prepare_{$post_type}", __NAMESPACE__ . '\hide_protected_meta_in_rest', 10, 3 );
+}
+
+/**
+ * Hook hide_protected_meta_in_rest() into the REST response of every post type.
+ *
+ * The meta is registered for every post type, so the filter is too. Post types
+ * registered after this runs are covered via the registered_post_type action.
+ *
+ * @since x.x.x
+ */
+function register_protected_meta_rest_filters() {
+	foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $post_type ) {
+		add_protected_meta_rest_filter( $post_type );
+	}
+
+	add_action( 'registered_post_type', __NAMESPACE__ . '\add_protected_meta_rest_filter', 10, 1 );
+}
+add_action( 'rest_api_init', __NAMESPACE__ . '\register_protected_meta_rest_filters' );
 
 /**
  * Podcasting term meta generic auth callback.
