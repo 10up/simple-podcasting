@@ -177,6 +177,11 @@ function feed_item() {
 		return false;
 	}
 
+	// Don't reveal the episode details of a password-protected post.
+	if ( post_password_required( $post ) ) {
+		return false;
+	}
+
 	$feed_item = array(
 		'author'      => get_option( 'podcasting_talent_name' ),
 		'explicit'    => get_post_meta( $post->ID, 'podcast_explicit', true ),

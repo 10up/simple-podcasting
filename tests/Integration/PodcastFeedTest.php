@@ -288,6 +288,114 @@ class PodcastFeedTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Every episode detail is printed for an episode without a password.
+	 *
+	 * The companion to test_feed_item_hides_password_protected_episode_details():
+	 * it shows each sentinel reaches the output, so that test's absence checks
+	 * can't pass by accident.
+	 *
+	 * @since x.x.x
+	 */
+	public function test_feed_item_outputs_episode_details(): void {
+		$this->set_up_episode_with_every_detail( '' );
+
+		$output = $this->render_feed_item();
+
+		foreach ( $this->get_episode_detail_sentinels() as $label => $needle ) {
+			$this->assertStringContainsString( $needle, $output, "$label should be output for an episode without a password." );
+		}
+	}
+
+	/**
+	 * Nothing is printed for a password-protected episode.
+	 *
+	 * @since x.x.x
+	 */
+	public function test_feed_item_hides_password_protected_episode_details(): void {
+		$this->set_up_episode_with_every_detail( 'secret' );
+
+		ob_start();
+		$result = \tenup_podcasting\feed_item();
+		$output = ob_get_clean();
+
+		foreach ( $this->get_episode_detail_sentinels() as $label => $needle ) {
+			$this->assertStringNotContainsString( $needle, $output, "$label should not be output for a password-protected episode." );
+		}
+
+		$this->assertSame( '', $output, 'Nothing should be output for a password-protected episode.' );
+		$this->assertFalse( $result, 'feed_item() should bail on a password-protected episode.' );
+	}
+
+	/**
+	 * The unique strings standing in for each episode detail the feed can expose.
+	 *
+	 * Used by:
+	 * - test_feed_item_outputs_episode_details
+	 * - test_feed_item_hides_password_protected_episode_details
+	 *
+	 * @since x.x.x
+	 *
+	 * @return string[] Sentinel strings, keyed by a description of the detail.
+	 */
+	private function get_episode_detail_sentinels(): array {
+		return array(
+			'The author'              => 'sentinel-author',
+			'The explicit rating'     => 'sentinel-explicit',
+			'The closed caption flag' => 'isClosedCaptioned',
+			'The episode image'       => '<itunes:image',
+			'The subtitle'            => 'sentinel-summary',
+			'The duration'            => 'sentinel-duration',
+			'The season number'       => 'sentinel-season',
+			'The episode number'      => 'sentinel-episode-number',
+			'The episode type'        => 'sentinel-episode-type',
+			'The transcript URL'      => '/sentinel-slug/transcript/',
+			'The media URL'           => 'sentinel-media.mp3',
+			'The media filesize'      => 'sentinel-filesize',
+			'The media MIME type'     => 'sentinel-mime',
+		);
+	}
+
+	/**
+	 * Creates an episode with every detail the feed prints set to a sentinel.
+	 *
+	 * Used by:
+	 * - test_feed_item_outputs_episode_details
+	 * - test_feed_item_hides_password_protected_episode_details
+	 *
+	 * @since x.x.x
+	 *
+	 * @param string $password The episode's password, or an empty string for none.
+	 * @return void
+	 */
+	private function set_up_episode_with_every_detail( string $password ): void {
+		update_option( 'podcasting_talent_name', 'sentinel-author' );
+		update_term_meta( $this->show_id, 'podcasting_summary', 'sentinel-summary' );
+
+		$post_id = $this->set_up_episode(
+			array(
+				'post_name'     => 'sentinel-slug',
+				'post_excerpt'  => '',
+				'post_password' => $password,
+			),
+			array(
+				'podcast_explicit'       => 'sentinel-explicit',
+				'podcast_captioned'      => '1',
+				'podcast_duration'       => 'sentinel-duration',
+				'podcast_season_number'  => 'sentinel-season',
+				'podcast_episode_number' => 'sentinel-episode-number',
+				'podcast_episode_type'   => 'sentinel-episode-type',
+				'podcast_transcript'     => '<p>sentinel-transcript</p>',
+				'podcast_url'            => 'http://example.com/sentinel-media.mp3',
+				'podcast_filesize'       => 'sentinel-filesize',
+				'podcast_mime'           => 'sentinel-mime',
+			)
+		);
+
+		$image_id = self::factory()->attachment->create_upload_object( dirname( __DIR__ ) . '/e2e/fixtures/example.jpg', $post_id );
+		set_post_thumbnail( $post_id, $image_id );
+	}
+
+	/**
 	 * Renders the channel-level iTunes tags for the show.
 	 *
 	 * @return string Feed head output.
