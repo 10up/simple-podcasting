@@ -15,7 +15,7 @@ Podcasting is a method to distribute audio messages through a feed to which list
 ## Requirements
 
 * PHP 8.2+
-* [WordPress](http://wordpress.org) 6.9+
+* [WordPress](http://wordpress.org) 7.0+
 * RSS feeds must not be disabled
 
 ## Installation
