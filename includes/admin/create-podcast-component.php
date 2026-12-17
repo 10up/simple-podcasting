@@ -21,6 +21,8 @@ class Create_Podcast_Component {
 
 	/**
 	 * Admin enqueue scripts.
+	 *
+	 * @return void
 	 */
 	public function admin_enqueue_scripts() {
 		$screen = get_current_screen();

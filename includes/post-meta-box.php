@@ -9,6 +9,8 @@ namespace tenup_podcasting;
 
 /**
  * Add a Podcasting metabox to the post edit screen.
+ *
+ * @return void
  */
 function add_podcasting_meta_box() {
 	add_meta_box(
@@ -28,7 +30,8 @@ add_action( 'add_meta_boxes', __NAMESPACE__ . '\add_podcasting_meta_box' );
 /**
  * Output the Podcasting meta box.
  *
- * @param  object WP_Post $post The current post.
+ * @param  \WP_Post $post The current post.
+ * @return void
  */
 function meta_box_html( $post ) {
 	$podcast_url       = get_post_meta( $post->ID, 'podcast_url', true );
@@ -189,6 +192,7 @@ add_action( 'save_post_post', __NAMESPACE__ . '\save_meta_box' );
  * Enqueue helper script for the post edit and new post screens.
  *
  * @param  string $hook_suffix The current admin page.
+ * @return void
  */
 function edit_post_enqueues( $hook_suffix ) {
 	$screens = array(

@@ -9,6 +9,8 @@ namespace tenup_podcasting\block_patterns;
 
 /**
  * Register block and its assets.
+ *
+ * @return void
  */
 function init() {
 	$podcast_terms = get_terms(

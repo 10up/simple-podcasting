@@ -9,6 +9,8 @@ namespace tenup_podcasting\block;
 
 /**
  * Register block and its assets.
+ *
+ * @return void
  */
 function init() {
 	$block_asset = require PODCASTING_PATH . 'dist/blocks.asset.php';
@@ -42,9 +44,9 @@ add_action( 'init', __NAMESPACE__ . '\init' );
 /**
  * Render the block.
  *
- * @param array    $attributes Block attributes.
- * @param string   $content Block content.
- * @param WP_Block $block Block instance.
+ * @param array<string, mixed> $attributes Block attributes.
+ * @param string               $content Block content.
+ * @param \WP_Block            $block Block instance.
  * @return string HTML output
  */
 function render( $attributes, $content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- markup.php reads them.
@@ -55,6 +57,8 @@ function render( $attributes, $content, $block ) { // phpcs:ignore Generic.CodeA
 
 /**
  * Register block and its assets.
+ *
+ * @return void
  */
 function init_transcript() {
 	$podcast_transcript_block_asset = require PODCASTING_PATH . 'dist/podcasting-transcript.asset.php';
@@ -174,6 +178,8 @@ add_action( 'init', __NAMESPACE__ . '\init_transcript' );
 
 /**
  * Registers block for Podcast Platforms.
+ *
+ * @return void
  */
 function register_podcast_platforms_block() {
 	if ( ! file_exists( PODCASTING_PATH . 'dist/podcast-platforms-block.asset.php' ) ) {
@@ -221,7 +227,7 @@ add_action( 'init', __NAMESPACE__ . '\register_podcast_platforms_block' );
 /**
  * Renders the block `podcasting/podcast-platforms`.
  *
- * @param array $attrs Block attributes.
+ * @param array<string, mixed> $attrs Block attributes.
  * @return string
  */
 function render_podcasting_platforms( $attrs ) {
@@ -320,9 +326,9 @@ add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\load_translations' 
 /**
  * Delete left over post meta after deleting podcast block.
  *
- * @param WP_Post         $post     Inserted or updated post object.
- * @param WP_REST_Request $request  Request object.
- * @param bool            $creating True when creating a post, false when updating.
+ * @param \WP_Post         $post     Inserted or updated post object.
+ * @param \WP_REST_Request $request  Request object.
+ * @param bool             $creating True when creating a post, false when updating.
  * @return void
  */
 function block_editor_meta_cleanup( $post, $request, $creating ) {
@@ -340,6 +346,8 @@ add_action( 'rest_after_insert_post', __NAMESPACE__ . '\block_editor_meta_cleanu
 
 /**
  * Returns podcast platforms meta.
+ *
+ * @return void
  */
 function ajax_get_podcast_platforms() {
 	$term_id = filter_input( INPUT_GET, 'show_id', FILTER_VALIDATE_INT );
@@ -379,7 +387,8 @@ add_action( 'wp_ajax_get_podcast_platforms', __NAMESPACE__ . '\ajax_get_podcast_
 /**
  * Latest podcast query for front-end.
  *
- * @param Object $query query object.
+ * @param array<string, mixed> $query Query vars.
+ * @return array<string, mixed>
  */
 function latest_episode_query_loop( $query ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Replaces the query vars the filter passes.
 
@@ -402,22 +411,26 @@ function latest_episode_query_loop( $query ) { // phpcs:ignore Generic.CodeAnaly
 /**
  * Latest podcast check.
  *
- * @param String $pre_render   pre render object.
- * @param Array  $parsed_block parsed block object.
+ * @param string|null          $pre_render   pre render object.
+ * @param array<string, mixed> $parsed_block parsed block object.
+ * @return null
  */
 function latest_episode_check( $pre_render, $parsed_block ) {
 
 	if ( isset( $parsed_block['attrs']['namespace'] ) && 'podcasting/latest-episode' === $parsed_block['attrs']['namespace'] ) {
-		add_action( 'query_loop_block_query_vars', __NAMESPACE__ . '\latest_episode_query_loop' );
+		add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\latest_episode_query_loop' );
 	}
+
+	return null;
 }
 add_filter( 'pre_render_block', __NAMESPACE__ . '\latest_episode_check', 10, 2 );
 
 /**
  * Latest podcast query in editor.
  *
- * @param Array           $args    query args.
- * @param WP_REST_Request $request request object.
+ * @param array<string, mixed> $args    query args.
+ * @param \WP_REST_Request     $request request object.
+ * @return array<string, mixed>
  */
 function latest_episode_query_api( $args, $request ) {
 

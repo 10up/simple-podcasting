@@ -44,6 +44,8 @@ class Onboarding {
 
 	/**
 	 * Registers a hidden sub menu page for the onboarding wizard.
+	 *
+	 * @return void
 	 */
 	public function register_onoarding_page() {
 		$taxonomy = get_taxonomy( PODCASTING_TAXONOMY_NAME );
@@ -66,6 +68,8 @@ class Onboarding {
 
 	/**
 	 * Renders the page content for the onboarding wizard.
+	 *
+	 * @return void
 	 */
 	public function render_page_contents() {
 		$step = filter_input( INPUT_GET, 'step', FILTER_VALIDATE_INT );
@@ -92,6 +96,8 @@ class Onboarding {
 
 	/**
 	 * Onboarding data saving handler.
+	 *
+	 * @return void
 	 */
 	public function onboarding_action_handler() {
 		$taxonomy = get_taxonomy( PODCASTING_TAXONOMY_NAME );

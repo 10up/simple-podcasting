@@ -15,7 +15,7 @@ namespace tenup_podcasting;
  *
  * @since 2.2.0
  *
- * @return array[] Registration arguments, keyed by meta key.
+ * @return array<string, array<string, mixed>> Registration arguments, keyed by meta key.
  */
 function get_registered_post_meta() {
 	return array(
@@ -84,6 +84,8 @@ function get_registered_post_meta() {
 
 /**
  * Register the post meta to be associated with podcasts.
+ *
+ * @return void
  */
 function register_meta() {
 	foreach ( get_registered_post_meta() as $meta_key => $args ) {
@@ -170,7 +172,7 @@ add_action( 'init', __NAMESPACE__ . '\register_meta' );
  *
  * @since 2.2.0
  *
- * @param array $args A meta key's registration arguments.
+ * @param array<string, mixed> $args A meta key's registration arguments.
  * @return mixed The registered default, or an empty value of the registered type.
  */
 function get_empty_meta_value( $args ) {
@@ -257,6 +259,7 @@ function add_protected_meta_rest_filter( $post_type ) {
  * registered after this runs are covered via the registered_post_type action.
  *
  * @since 2.2.0
+ * @return void
  */
 function register_protected_meta_rest_filters() {
 	foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $post_type ) {
@@ -282,6 +285,8 @@ function podcasting_term_auth_callback() {
 
 /**
  * Add a custom podcasts taxonomy.
+ *
+ * @return void
  */
 function create_podcasts_taxonomy() {
 	register_taxonomy(
@@ -343,6 +348,8 @@ add_filter( 'parent_file', __NAMESPACE__ . '\filter_parent_file' );
 
 /**
  * Add "Podcasts" as its own top level menu item.
+ *
+ * @return void
  */
 function add_top_level_menu() {
 	remove_submenu_page( 'edit.php', 'edit-tags.php?taxonomy=podcasting_podcasts' );
@@ -360,6 +367,8 @@ add_action( 'admin_menu', __NAMESPACE__ . '\add_top_level_menu' );
 
 /**
  * Display some help for next steps on the podcast taxonomy screen.
+ *
+ * @return void
  */
 function add_podcasting_taxonomy_help_text() {
 	echo '<div class="notice notice-info"><p>';
@@ -371,7 +380,7 @@ add_action( 'after-podcasting_podcasts-table', __NAMESPACE__ . '\add_podcasting_
 /**
  * Returns array of supported podcast platforms.
  *
- * @return array
+ * @return array<string, array<string, string>>
  */
 function get_supported_platforms() {
 	$platforms = array(
@@ -423,9 +432,10 @@ function get_supported_platforms() {
 /**
  * Renders the terms fields for platforms
  *
- * @param  array   $field   The field data.
- * @param  string  $value   The existing field value.
- * @param  boolean $term_id The term id, or false for the new term form.
+ * @param  array<string, mixed> $field   The field data.
+ * @param  string               $value   The existing field value.
+ * @param  int|false            $term_id The term id, or false for the new term form.
+ * @return void
  */
 function render_platform_fields( $field, $value, $term_id ) {
 	$theme = get_term_meta( $term_id, 'podcasting_icon_theme', true );
@@ -486,6 +496,7 @@ add_action( 'simple_podcasting_custom_field_platform_fields', __NAMESPACE__ . '\
  * Add fields to the add term screen.
  *
  * @param \WP_Term $term The term object.
+ * @return void
  */
 function add_podcasting_term_add_meta_fields( $term ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Hook callback.
 	$podcasting_meta_fields = get_meta_fields();
@@ -502,9 +513,10 @@ function add_podcasting_term_add_meta_fields( $term ) { // phpcs:ignore Generic.
 /**
  * Generate and output a single field.
  *
- * @param  array   $field   The field data.
- * @param  string  $value   The existing field value.
- * @param  boolean $term_id The term id, or false for the new term form.
+ * @param  array<string, mixed> $field   The field data.
+ * @param  string               $value   The existing field value.
+ * @param  int|false            $term_id The term id, or false for the new term form.
+ * @return void
  */
 function the_field( $field, $value = '', $term_id = false ) {
 	switch ( $field['type'] ) {
@@ -645,6 +657,7 @@ function the_field( $field, $value = '', $term_id = false ) {
  * Save podcasting fields from the term screen to term meta.
  *
  * @param int $term_id The term is being saved.
+ * @return void
  */
 function save_podcasting_term_meta( $term_id ) {
 	$tax = get_taxonomy( PODCASTING_TAXONOMY_NAME );
@@ -699,6 +712,7 @@ add_action( 'created_' . PODCASTING_TAXONOMY_NAME, __NAMESPACE__ . '\save_podcas
  * Add podcasting fields to the term screen.
  *
  * @param \WP_Term $term The term object.
+ * @return void
  */
 function add_podcasting_term_edit_meta_fields( $term ) {
 	$podcasting_meta_fields = get_meta_fields();
@@ -734,6 +748,7 @@ function add_podcasting_term_edit_meta_fields( $term ) {
  *
  * @param \WP_Term $term     The term object.
  * @param bool     $taxonomy Is this a taxonomy.
+ * @return void
  */
 function add_podcasting_term_meta_nonce( $term, $taxonomy = false ) {
 	echo '<style>
@@ -798,9 +813,9 @@ add_filter( 'manage_' . PODCASTING_TAXONOMY_NAME . '_custom_column', __NAMESPACE
 /**
  * Add a custom column for the podcast feed link.
  *
- * @param array $columns An array of columns.
+ * @param array<string, string> $columns An array of columns.
  *
- * @return array
+ * @return array<string, string>
  */
 function add_custom_term_columns( $columns ) {
 	$columns = array_merge(
@@ -820,6 +835,8 @@ add_filter( 'manage_edit-' . PODCASTING_TAXONOMY_NAME . '_columns', __NAMESPACE_
 
 /**
  * Get the meta fields used for podcasts.
+ *
+ * @return array<int, array<string, mixed>>
  */
 function get_meta_fields() {
 	return array(
@@ -936,7 +953,7 @@ function get_meta_fields() {
  *
  * Podcasting category names are not translated because they need to be provided in English.
  *
- * @return array Array of podcasting categories.
+ * @return array<string, array<string, mixed>> Array of podcasting categories.
  */
 function get_podcasting_categories() {
 	// phpcs:disable WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned -- keep nested array readable
@@ -1134,7 +1151,9 @@ function get_podcasting_categories() {
 }
 
 /**
- * Transform podcasting categories into dropdown options
+ * Transform podcasting categories into dropdown options.
+ *
+ * @return array<string, string>
  */
 function get_podcasting_categories_options() {
 	$to_return  = array( '' => __( 'None', 'simple-podcasting' ) );

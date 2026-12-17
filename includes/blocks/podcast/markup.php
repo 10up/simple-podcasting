@@ -4,10 +4,10 @@
  *
  * @package tenup_podcasting
  *
- * @var array    $attributes Block attributes.
- * @var string   $content    Block content.
- * @var WP_Block $block      Block instance.
- * @var array    $context    Block context.
+ * @var array<string, mixed> $attributes Block attributes.
+ * @var string               $content    Block content.
+ * @var \WP_Block            $block      Block instance.
+ * @var array<string, mixed> $context    Block context.
  */
 
 // Included from render() in blocks.php, so these variables are local to that function.
@@ -34,7 +34,7 @@ if ( ! $attributes['id'] ) {
 	return;
 }
 
-$post_id        = get_the_id();
+$post_id        = get_the_ID();
 $podcast_shows  = get_the_terms( $post_id, 'podcasting_podcasts' );
 $podcast_show   = $podcast_shows ? $podcast_shows[0] : '';
 $show_name      = $podcast_show ? $podcast_show->name : '';

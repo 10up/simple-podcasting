@@ -168,7 +168,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 		$result = \tenup_podcasting\feed_item();
 		$output = ob_get_clean();
 
-		$this->assertFalse( $result );
+		$this->assertNull( $result );
 		$this->assertSame( '', $output );
 	}
 
@@ -323,7 +323,7 @@ class PodcastFeedTest extends WP_UnitTestCase {
 		}
 
 		$this->assertSame( '', $output, 'Nothing should be output for a password-protected episode.' );
-		$this->assertFalse( $result, 'feed_item() should bail on a password-protected episode.' );
+		$this->assertNull( $result, 'feed_item() should bail on a password-protected episode.' );
 	}
 
 	/**

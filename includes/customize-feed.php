@@ -14,6 +14,8 @@ use function tenup_podcasting\transcripts\get_transcript_link_from_post;
  *
  * The `podcast` namespace is required by the `<podcast:transcript>` element,
  * otherwise the feed is not well-formed XML.
+ *
+ * @return void
  */
 function xmlns() {
 	echo "\n\t" . 'xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"';
@@ -24,7 +26,7 @@ add_action( 'rss2_ns', __NAMESPACE__ . '\xmlns' );
 /**
  * Get the current term, verifying that is has a term_id.
  *
- * @return object WP_Term or false if not a term feed.
+ * @return \WP_Term|false WP_Term or false if not a term feed.
  */
 function get_the_term() {
 	$queried_object = get_queried_object();
@@ -92,6 +94,8 @@ add_filter( 'bloginfo_rss', __NAMESPACE__ . '\bloginfo_rss', 10, 2 );
 
 /**
  * Add podcasting details to the feed header.
+ *
+ * @return void
  */
 function feed_head() {
 	$term = get_the_term();
@@ -159,7 +163,7 @@ function feed_head() {
 
 	$type_of_show = get_term_meta( $term->term_id, 'podcasting_type_of_show', true );
 
-	if ( $type_of_show && '0' !== $type_of_show ) {
+	if ( $type_of_show ) {
 		echo '<itunes:type>' . esc_html( $type_of_show ) . "</itunes:type>\n";
 	}
 
@@ -169,17 +173,19 @@ add_action( 'rss2_head', __NAMESPACE__ . '\feed_head' );
 
 /**
  * Output the feed for a single podcast.
+ *
+ * @return void
  */
 function feed_item() {
 	global $post;
 	$term = get_the_term();
 	if ( ! $term ) {
-		return false;
+		return;
 	}
 
 	// Don't reveal the episode details of a password-protected post.
 	if ( post_password_required( $post ) ) {
-		return false;
+		return;
 	}
 
 	$feed_item = array(
@@ -284,7 +290,7 @@ function feed_item() {
 	if ( ! empty( $feed_item['episodeType'] ) && 'none' !== $feed_item['episodeType'] ) {
 		echo '<itunes:episodeType>' . esc_html( $feed_item['episodeType'] ) . "</itunes:episodeType>\n";
 	}
-	if ( ! empty( $feed_item['transcript'] ) && '' !== $feed_item['transcript'] ) {
+	if ( ! empty( $feed_item['transcript'] ) ) {
 		echo '<podcast:transcript>' . esc_url( get_transcript_link_from_post( $post ) ) . "</podcast:transcript>\n";
 	}
 }
@@ -293,7 +299,7 @@ add_action( 'rss2_item', __NAMESPACE__ . '\feed_item' );
 /**
  * Displays the enclosure feed for podcasts.
  *
- * @param  WP_Post $post The post object.
+ * @param  \WP_Post $post The post object.
  *
  * @return void
  */
@@ -314,6 +320,8 @@ function display_rss_enclosure( $post ) {
 
 /**
  * Generate the category elements from the given option (e.g. podcasting_category_1).
+ *
+ * @return false|void
  */
 function generate_categories() {
 	$term = get_the_term();
@@ -390,7 +398,7 @@ add_filter( 'the_excerpt_rss', __NAMESPACE__ . '\empty_rss_excerpt', 1000 );
  * Filter the feed query.
  * - Default items listed on the feed to 250.
  *
- * @param WP_Query $query The WP_Query instance.
+ * @param \WP_Query $query The WP_Query instance.
  * @return void
  */
 function pre_get_posts( $query ) {

@@ -26,6 +26,8 @@ function setup() {
 
 /**
  * Define the endpoint being used to retrieve and fill files ize, mime, and duration for external URLs
+ *
+ * @return void
  */
 function define_endpoint_for_external_files_meta_check() {
 
@@ -57,6 +59,7 @@ function define_endpoint_for_external_files_meta_check() {
  */
 function handle_request( \WP_REST_Request $request ) {
 
+	$response     = null;
 	$url          = $request['url'];
 	$cache_key    = 'spc_external_url_' . md5( $url );
 	$podcast_meta = get_transient( $cache_key );

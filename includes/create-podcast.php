@@ -50,7 +50,7 @@ class Create_Podcast {
 	/**
 	 * Verifies nonce needed for the creation of a podcast.
 	 *
-	 * @return boolean|WP_Error
+	 * @return boolean|\WP_Error
 	 */
 	public function verify_nonce() {
 		$is_nonce_set = isset( $_POST['simple-podcasting-create-show-nonce-field'] );
@@ -82,6 +82,8 @@ class Create_Podcast {
 
 	/**
 	 * Sanitizes the podcast fields.
+	 *
+	 * @return void
 	 */
 	public function sanitize_podcast_fields() {
 		// onboarding_action_handler() checks has_valid_nonce() before calling this.
@@ -97,7 +99,7 @@ class Create_Podcast {
 	/**
 	 * Create a podcast and saves its corressponding meta.
 	 *
-	 * @return boolean|WP_Error
+	 * @return boolean|\WP_Error
 	 */
 	public function save_podcast_fields() {
 		if ( empty( $this->podcast_name ) ) {
@@ -144,27 +146,15 @@ class Create_Podcast {
 			return $result;
 		}
 
-		/** Add podcast talent name. */
-		if ( $this->podcast_talent_name ) {
-			update_term_meta( $result['term_id'], 'podcasting_talent_name', $this->podcast_talent_name );
-		}
+		// The checks above returned early for any empty field.
+		update_term_meta( $result['term_id'], 'podcasting_talent_name', $this->podcast_talent_name );
+		update_term_meta( $result['term_id'], 'podcasting_summary', $this->podcast_description );
+		update_term_meta( $result['term_id'], 'podcasting_category_1', $this->podcast_category );
 
-		/** Add podcast summary. */
-		if ( $this->podcast_description ) {
-			update_term_meta( $result['term_id'], 'podcasting_summary', $this->podcast_description );
-		}
-
-		/** Add podcast category. */
-		if ( $this->podcast_category ) {
-			update_term_meta( $result['term_id'], 'podcasting_category_1', $this->podcast_category );
-		}
-
-		/** Add podcast cover ID and URL. */
-		if ( $this->podcast_cover_id ) {
-			$image_url = wp_get_attachment_url( (int) $this->podcast_cover_id );
-			update_term_meta( $result['term_id'], 'podcasting_image', $this->podcast_cover_id );
-			update_term_meta( $result['term_id'], 'podcasting_image_url', $image_url );
-		}
+		// Podcast cover ID and URL.
+		$image_url = wp_get_attachment_url( (int) $this->podcast_cover_id );
+		update_term_meta( $result['term_id'], 'podcasting_image', $this->podcast_cover_id );
+		update_term_meta( $result['term_id'], 'podcasting_image_url', $image_url );
 
 		return true;
 	}

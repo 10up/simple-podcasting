@@ -20,4 +20,4 @@ function maybe_flush_rewrite() {
 	}
 }
 
-add_filter( 'admin_init', __NAMESPACE__ . '\\maybe_flush_rewrite', 10, 1 );
+add_action( 'admin_init', __NAMESPACE__ . '\\maybe_flush_rewrite', 10, 1 );
