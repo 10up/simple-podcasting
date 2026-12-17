@@ -11,8 +11,8 @@
  */
 
 $attributes = wp_parse_args(
-	$attributes ?? [],
-	[
+	$attributes ?? array(),
+	array(
 		'id'                   => null,
 		'caption'              => '',
 		'displayDuration'      => false,
@@ -24,7 +24,7 @@ $attributes = wp_parse_args(
 		'displayEpisodeNumber' => false,
 		'displayEpisodeType'   => false,
 		'isDocked'             => 'none',
-	]
+	)
 );
 
 if ( ! $attributes['id'] ) {

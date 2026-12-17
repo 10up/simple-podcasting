@@ -139,7 +139,7 @@ function init_transcript() {
 				'html'     => false,
 				'reusable' => false,
 			),
-			'parent'        => [ 'podcasting/podcast-transcript' ],
+			'parent'        => array( 'podcasting/podcast-transcript' ),
 		)
 	);
 
@@ -166,7 +166,7 @@ function init_transcript() {
 				'html'     => false,
 				'reusable' => false,
 			),
-			'parent'        => [ 'podcasting/podcast-transcript' ],
+			'parent'        => array( 'podcasting/podcast-transcript' ),
 		)
 	);
 }
@@ -384,19 +384,19 @@ add_action( 'wp_ajax_get_podcast_platforms', __NAMESPACE__ . '\ajax_get_podcast_
 function latest_episode_query_loop( $query ) {
 
 	// update query to only return posts that have a podcast selected
-	return [
+	return array(
 		'post_type'      => 'post',
 		'posts_per_page' => 1,
 		'orderby'        => 'date',
 		'order'          => 'DESC',
-		'tax_query'      => [
-			[
+		'tax_query'      => array(
+			array(
 				'taxonomy' => 'podcasting_podcasts',
 				'field'    => 'term_id',
 				'operator' => 'EXISTS',
-			],
-		],
-	];
+			),
+		),
+	);
 }
 
 /**
@@ -424,19 +424,19 @@ function latest_episode_query_api( $args, $request ) {
 	$podcasting_podcasts = $request->get_param( 'podcastingQuery' );
 
 	if ( 'not_empty' === $podcasting_podcasts ) {
-		$args = [
+		$args = array(
 			'post_type'      => 'post',
 			'posts_per_page' => 1,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
-			'tax_query'      => [
-				[
+			'tax_query'      => array(
+				array(
 					'taxonomy' => 'podcasting_podcasts',
 					'field'    => 'term_id',
 					'operator' => 'EXISTS',
-				],
-			],
-		];
+				),
+			),
+		);
 	}
 
 	return $args;

@@ -1,163 +1,166 @@
 body.has-docked-bottom {
-    padding-bottom: 150px;
-    &.docked-in-editor .docked-bottom {
-        bottom: 24px;
-    }
+	padding-bottom: 150px;
+
+	&.docked-in-editor .docked-bottom {
+		bottom: 24px;
+	}
 }
 
 body.has-docked-top {
-    padding-top: 150px;
+	padding-top: 150px;
 
-    &.docked-in-editor {
-        padding-top: 0px;
-    }
-    &.docked-in-editor .editor-styles-wrapper {
-        padding-top: 150px;
-    }
-    &.docked-in-editor .docked-top {
-        top: 60px;
-    }
+	&.docked-in-editor {
+		padding-top: 0;
+	}
 
-    &.logged-in.admin-bar {
-        padding-top: 182px;
-    }
+	&.docked-in-editor .editor-styles-wrapper {
+		padding-top: 150px;
+	}
 
-    &.logged-in.admin-bar .docked-top {
-        top: 32px;
-    }
+	&.docked-in-editor .docked-top {
+		top: 60px;
+	}
+
+	&.logged-in.admin-bar {
+		padding-top: 182px;
+	}
+
+	&.logged-in.admin-bar .docked-top {
+		top: 32px;
+	}
 }
 
 .wp-block-podcasting-podcast-outer {
-    border: 1px solid #707070;
-    border-radius: 4px;
-    padding: 20px;
+	border: 1px solid #707070;
+	border-radius: 4px;
+	padding: 20px;
 
-    &.docked-bottom {
-        margin: 0;
-        background-color: var(--wp--preset--color--base);
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 34;
-        border-radius: 4px 4px 0px 0px;
-        max-width: initial;
+	&.docked-bottom {
+		margin: 0;
+		background-color: var(--wp--preset--color--base);
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 34;
+		border-radius: 4px 4px 0 0;
+		max-width: initial;
 
-        & .wp-block-podcasting-podcast__container {
-            margin-bottom: 0px;
-        }
+		& .wp-block-podcasting-podcast__container {
+			margin-bottom: 0;
+		}
 
-        & .wp-block-podcasting-podcast__details {
-            width: 100%;
-        }
+		& .wp-block-podcasting-podcast__details {
+			width: 100%;
+		}
 
-        & .wp-block-podcasting-podcast__toggle-details-button {
-            margin-bottom: 20px;
-        }
-    }
+		& .wp-block-podcasting-podcast__toggle-details-button {
+			margin-bottom: 20px;
+		}
+	}
 
-    &.docked-top {
-        margin: 0;
-        background-color: var(--wp--preset--color--base);
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 34;
-        border-radius: 0px 0px 4px 4px;
-        max-width: initial;
+	&.docked-top {
+		margin: 0;
+		background-color: var(--wp--preset--color--base);
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 34;
+		border-radius: 0 0 4px 4px;
+		max-width: initial;
 
-        & .wp-block-podcasting-podcast__container {
-            margin-bottom: 0px;
-        }
+		& .wp-block-podcasting-podcast__container {
+			margin-bottom: 0;
+		}
 
-        & .wp-block-podcasting-podcast__details {
-            width: 100%;
-        }
+		& .wp-block-podcasting-podcast__details {
+			width: 100%;
+		}
 
-        & .wp-block-podcasting-podcast__toggle-details-button {
-            margin-bottom: 20px;
-        }
-    }
+		& .wp-block-podcasting-podcast__toggle-details-button {
+			margin-bottom: 20px;
+		}
+	}
 }
 
 .wp-block-podcasting-podcast__container {
-    margin-bottom: 10px;
+	margin-bottom: 10px;
 
-    @media (min-width: 768px) {
-        display: flex;
-    }
+	@media (min-width: 768px) {
+		display: flex;
+	}
 }
 
 .wp-block-podcasting-podcast__show-art {
 	display: none;
-    margin-bottom: 20px;
+	margin-bottom: 20px;
 
-    @media (min-width: 768px) {
+	@media (min-width: 768px) {
 		display: block;
-        flex-basis: 100px;
-        margin-bottom: 0;
-        margin-right: 20px;
-    }
+		flex-basis: 100px;
+		margin-bottom: 0;
+		margin-right: 20px;
+	}
 }
 
 .wp-block-podcasting-podcast__image {
-    aspect-ratio: 1/1;
-    height: auto;
-    position: relative;
+	aspect-ratio: 1/1;
+	height: auto;
+	position: relative;
 
-    & img {
-        display: block;
-        height: 100%;
-        object-fit: cover;
-        width: 100%;
-    }
+	& img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
 }
 
 .wp-block-podcasting-podcast__show-title {
-    margin: 0;
+	margin: 0;
 }
 
 .wp-block-podcasting-podcast__show-details {
-    color: #575757;
-    font-size: 0.875rem;
-    text-transform: uppercase;
+	color: #575757;
+	font-size: 0.875rem;
+	text-transform: uppercase;
 
-    & span {
-        display: block;
-        margin-right: 6px;
+	& span {
+		display: block;
+		margin-right: 6px;
 
-        @media (min-width: 768px) {
-            display: inline;
-        }
+		@media (min-width: 768px) {
+			display: inline;
+		}
 
-        &::after {
+		&::after {
 
-            @media (min-width: 768px) {
-                content: '/';
-                margin-left: 6px;
-            }
-        }
+			@media (min-width: 768px) {
+				content: "/";
+				margin-left: 6px;
+			}
+		}
 
-        &:last-child {
-            margin-right: 0;
+		&:last-child {
+			margin-right: 0;
 
-            &::after {
-                display: none;
-            }
-        }
-    }
+			&::after {
+				display: none;
+			}
+		}
+	}
 }
 
 .wp-block-podcasting-podcast__caption {
-    margin-bottom: 10px;
+	margin-bottom: 10px;
 }
 
 .wp-block-podcasting-podcast {
-    margin: 0;
+	margin: 0;
 
-    & audio {
-        display: block;
-        width: 100%;
-    }
+	& audio {
+		display: block;
+		width: 100%;
+	}
 }
