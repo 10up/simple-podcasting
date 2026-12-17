@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\endpoints\externalurl;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Hook into admin_init action
  *

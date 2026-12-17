@@ -5,6 +5,10 @@
  * @package tenup_podcasting
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use tenup_podcasting\admin\Onboarding;
 
 ?>

@@ -8,6 +8,10 @@
 
 namespace tenup_podcasting\admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Adds methods to create a podcast using the Gutenberg inspector component.
  */

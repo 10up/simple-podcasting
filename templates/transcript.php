@@ -6,6 +6,10 @@
  * @package tenup_podcasting
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $podcasting_post_object = \tenup_podcasting\transcripts\get_requested_transcript_post();
 
 if ( ! $podcasting_post_object instanceof WP_Post ) {

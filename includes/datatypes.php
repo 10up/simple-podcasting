@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * The post meta the plugin registers.
  *

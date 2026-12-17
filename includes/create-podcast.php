@@ -8,6 +8,10 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Provides methods to create a podcast.
  */
@@ -64,7 +68,7 @@ class Create_Podcast {
 		if ( ! $is_nonce_verified ) {
 			return new \WP_Error(
 				'simple_podcasting_nonce_verification_failed',
-				esc_html__( 'Nonce verification failed.' )
+				esc_html__( 'Nonce verification failed.', 'simple-podcasting' )
 			);
 		}
 
@@ -105,35 +109,35 @@ class Create_Podcast {
 		if ( empty( $this->podcast_name ) ) {
 			return new \WP_Error(
 				'simple_podcasting_podcast_name_empty',
-				esc_html__( 'A podcast name is required.' )
+				esc_html__( 'A podcast name is required.', 'simple-podcasting' )
 			);
 		}
 
 		if ( empty( $this->podcast_talent_name ) ) {
 			return new \WP_Error(
 				'simple_podcasting_podcast_artist_name_empty',
-				esc_html__( 'A podcast artist name is required.' )
+				esc_html__( 'A podcast artist name is required.', 'simple-podcasting' )
 			);
 		}
 
 		if ( empty( $this->podcast_description ) ) {
 			return new \WP_Error(
 				'simple_podcasting_podcast_summary_empty',
-				esc_html__( 'A podcast summary name is required.' )
+				esc_html__( 'A podcast summary name is required.', 'simple-podcasting' )
 			);
 		}
 
 		if ( empty( $this->podcast_category ) ) {
 			return new \WP_Error(
 				'simple_podcasting_podcast_category_empty',
-				esc_html__( 'A podcast category is required.' )
+				esc_html__( 'A podcast category is required.', 'simple-podcasting' )
 			);
 		}
 
 		if ( empty( $this->podcast_cover_id ) ) {
 			return new \WP_Error(
 				'simple_podcasting_podcast_cover_image_empty',
-				esc_html__( 'A podcast cover image is required.' )
+				esc_html__( 'A podcast cover image is required.', 'simple-podcasting' )
 			);
 		}
 

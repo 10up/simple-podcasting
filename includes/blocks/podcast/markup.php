@@ -10,6 +10,10 @@
  * @var array<string, mixed> $context    Block context.
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // Included from render() in blocks.php, so these variables are local to that function.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited
 

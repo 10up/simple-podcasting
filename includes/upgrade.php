@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\upgrade;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Flush rewrite rules on version 2.0
  *

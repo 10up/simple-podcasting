@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Adds methods required for handling the onboarding wizard.
  */
@@ -52,7 +56,7 @@ class Onboarding {
 
 		add_submenu_page(
 			'admin.php',
-			esc_html__( 'Simple Podcasting Onboarding' ),
+			esc_html__( 'Simple Podcasting Onboarding', 'simple-podcasting' ),
 			'',
 			$taxonomy ? $taxonomy->cap->manage_terms : 'manage_options', // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- The show taxonomy's manage_terms capability.
 			'simple-podcasting-onboarding',

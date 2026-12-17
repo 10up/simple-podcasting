@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\transcripts;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use DOMDocument;
 use WP_Post;
 

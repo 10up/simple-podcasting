@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use function tenup_podcasting\transcripts\get_transcript_link_from_post;
 
 /**

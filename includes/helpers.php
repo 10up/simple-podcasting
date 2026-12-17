@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\helpers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Retrieve the enclosure and return the meta
  *

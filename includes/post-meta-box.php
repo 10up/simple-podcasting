@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add a Podcasting metabox to the post edit screen.
  *

@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\block_patterns;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Register block and its assets.
  *

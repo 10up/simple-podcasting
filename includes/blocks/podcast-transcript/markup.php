@@ -10,6 +10,10 @@
  * @var array<string, mixed> $context    Block context.
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use function tenup_podcasting\transcripts\get_transcript_link_from_post;
 
 if ( 'none' !== $attributes['display'] ) : ?>

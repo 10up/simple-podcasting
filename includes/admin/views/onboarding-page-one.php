@@ -5,6 +5,10 @@
  * @package tenup_podcasting
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <form method="POST" action="">
 	<div class="simple-podcasting__onboarding-body simple-podcasting__onboarding-body--step-1">
