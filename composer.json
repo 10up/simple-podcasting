@@ -27,7 +27,7 @@
     "phpunit/phpunit": "^9.6",
     "szepeviktor/phpstan-wordpress": "^2.0.5",
     "wp-coding-standards/wpcs": "^3.4",
-    "wp-phpunit/wp-phpunit": "^7.1",
+    "wp-phpunit/wp-phpunit": "^7.2",
     "yoast/phpunit-polyfills": "^4.0"
   },
   "scripts": {
