@@ -1,32 +1,31 @@
 # Directories
 /.git
 /.github
-/.husky
 /.wordpress-org
 /artifacts
-/assets
-/bin
-/gulp-tasks
 /node_modules
 /release
 /tests
-/vendor
 
 # Files
 .*
-/CHANGELOG.md
-/CODE_OF_CONDUCT.md
-/composer.json
-/composer.lock
-/CONTRIBUTING.md
-/CREDITS.md
-/eslint.config.mjs
-/gulpfile.babel.js
-/LICENSE.md
-/package.json
-/package-lock.json
-/phpcs.xml.dist
-/phpstan.neon.dist
-/phpunit.xml.dist
-/README.md
-/webpack.config.js
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+composer.json
+composer.lock
+CONTRIBUTING.md
+CREDITS.md
+eslint.config.mjs
+LICENSE.md
+package-lock.json
+package.json
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+README.md
+webpack.config.js
+
+# Plugin-specific: JS/CSS sources (the build writes dist/), the version bump script, and Composer's dev-only vendor/.
+/assets
+/bin
+/vendor

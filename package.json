@@ -43,7 +43,6 @@
     "@wordpress/scripts": "38.0.1",
     "node-wp-i18n": "1.2.8"
   },
-  "prettier": "@wordpress/prettier-config",
   "dependencies": {
     "use-debounce": "^8.0.4"
   }
