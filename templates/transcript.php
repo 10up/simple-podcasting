@@ -6,9 +6,9 @@
  * @package tenup_podcasting
  */
 
-$post_object = \tenup_podcasting\transcripts\get_requested_transcript_post();
+$podcasting_post_object = \tenup_podcasting\transcripts\get_requested_transcript_post();
 
-if ( ! $post_object instanceof WP_Post ) {
+if ( ! $podcasting_post_object instanceof WP_Post ) {
 	return;
 }
 
@@ -30,7 +30,7 @@ if ( ! $post_object instanceof WP_Post ) {
 		printf(
 			/* translators: %s: The page title */
 			esc_html__( 'Transcript - %s', 'simple-podcasting' ),
-			wp_strip_all_tags( get_the_title( $post_object ) ) // phpcs:ignore WordPress.Security.EscapeOutput
+			wp_strip_all_tags( get_the_title( $podcasting_post_object ) ) // phpcs:ignore WordPress.Security.EscapeOutput
 		);
 		?>
 	</title>
@@ -39,7 +39,7 @@ if ( ! $post_object instanceof WP_Post ) {
 <?php
 echo wp_kses_post(
 	do_blocks(
-		get_post_meta( $post_object->ID, 'podcast_transcript', true )
+		get_post_meta( $podcasting_post_object->ID, 'podcast_transcript', true )
 	)
 );
 ?>

@@ -10,6 +10,9 @@
  * @var array    $context    Block context.
  */
 
+// Included from render() in blocks.php, so these variables are local to that function.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited
+
 $attributes = wp_parse_args(
 	$attributes ?? array(),
 	array(
@@ -54,7 +57,7 @@ if ( is_a( $podcast_show, 'WP_Term' ) ) {
  */
 $is_docked = ! is_singular() ? 'none' : $attributes['isDocked'];
 
-// Output the body class based on isDocked value
+// Output the body class based on isDocked value.
 $body_class = '';
 if ( 'top' === $is_docked ) {
 	$body_class = 'has-docked-top';

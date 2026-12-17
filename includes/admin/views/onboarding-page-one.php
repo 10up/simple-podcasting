@@ -46,7 +46,7 @@
 		<div class="simple-podcasting__setting">
 			<label class="simple-podcasting__setting-label" for="simple-podcasting-podcast-category"><?php esc_html_e( 'Podcast category*', 'simple-podcasting' ); ?></label>
 			<select name="podcast-category" id="simple-podcasting-podcast-category" aria-describedby="simple-podcasting__podcast-category-description" required>
-				<?php foreach ( \tenup_podcasting\get_podcasting_categories_options() as $option_value => $option_label ) : ?>
+				<?php foreach ( \tenup_podcasting\get_podcasting_categories_options() as $option_value => $option_label ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included from Onboarding::render_page_contents(). ?>
 					<option value="<?php echo esc_attr( $option_value ); ?>"><?php echo esc_html( $option_label ); ?></option>
 				<?php endforeach; ?>
 			</select>

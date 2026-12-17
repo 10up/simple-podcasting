@@ -39,8 +39,6 @@ const Edit = withSelect( ( select, { clientId } ) => {
 		select( 'core/block-editor' ).hasSelectedInnerBlock( clientId )
 	);
 
-	console.log( isInnerBlockSelected );
-
 	const { display, linkText } = attributes;
 	return (
 		<section { ...blockProps }>

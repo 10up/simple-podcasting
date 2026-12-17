@@ -47,7 +47,7 @@ add_action( 'init', __NAMESPACE__ . '\init' );
  * @param WP_Block $block Block instance.
  * @return string HTML output
  */
-function render( $attributes, $content, $block ) {
+function render( $attributes, $content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- markup.php reads them.
 	ob_start();
 	include PODCASTING_PATH . 'includes/blocks/podcast/markup.php';
 	return ob_get_clean();
@@ -95,7 +95,7 @@ function init_transcript() {
 			),
 			'linkText'   => array(
 				'type'    => 'string',
-				'default' => __( 'Transcript Link', 'simple-podcastin' ),
+				'default' => __( 'Transcript Link', 'simple-podcasting' ),
 			),
 		),
 		'example'       => array(),
@@ -105,7 +105,7 @@ function init_transcript() {
 		),
 	);
 
-	$transcript_block_args['render_callback'] = function ( $attributes, $content, $block ) {
+	$transcript_block_args['render_callback'] = function ( $attributes, $content, $block ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- markup.php reads them.
 		ob_start();
 		include PODCASTING_PATH . 'includes/blocks/podcast-transcript/markup.php';
 		return ob_get_clean();
@@ -381,15 +381,15 @@ add_action( 'wp_ajax_get_podcast_platforms', __NAMESPACE__ . '\ajax_get_podcast_
  *
  * @param Object $query query object.
  */
-function latest_episode_query_loop( $query ) {
+function latest_episode_query_loop( $query ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Replaces the query vars the filter passes.
 
-	// update query to only return posts that have a podcast selected
+	// Update query to only return posts that have a podcast selected.
 	return array(
 		'post_type'      => 'post',
 		'posts_per_page' => 1,
 		'orderby'        => 'date',
 		'order'          => 'DESC',
-		'tax_query'      => array(
+		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Episodes are posts with a show term.
 			array(
 				'taxonomy' => 'podcasting_podcasts',
 				'field'    => 'term_id',
@@ -429,7 +429,7 @@ function latest_episode_query_api( $args, $request ) {
 			'posts_per_page' => 1,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
-			'tax_query'      => array(
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Episodes are posts with a show term.
 				array(
 					'taxonomy' => 'podcasting_podcasts',
 					'field'    => 'term_id',

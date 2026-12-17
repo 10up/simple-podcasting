@@ -84,11 +84,14 @@ class Create_Podcast {
 	 * Sanitizes the podcast fields.
 	 */
 	public function sanitize_podcast_fields() {
+		// onboarding_action_handler() checks has_valid_nonce() before calling this.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
 		$this->podcast_name        = isset( $_POST['podcast-name'] ) ? sanitize_text_field( wp_unslash( $_POST['podcast-name'] ) ) : null;
 		$this->podcast_talent_name = isset( $_POST['podcast-artist'] ) ? sanitize_text_field( wp_unslash( $_POST['podcast-artist'] ) ) : null;
 		$this->podcast_description = isset( $_POST['podcast-description'] ) ? sanitize_text_field( wp_unslash( $_POST['podcast-description'] ) ) : null;
 		$this->podcast_category    = isset( $_POST['podcast-category'] ) ? sanitize_text_field( wp_unslash( $_POST['podcast-category'] ) ) : null;
 		$this->podcast_cover_id    = isset( $_POST['podcast-cover-image-id'] ) ? absint( wp_unslash( $_POST['podcast-cover-image-id'] ) ) : null;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**

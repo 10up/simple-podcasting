@@ -51,7 +51,7 @@ function define_endpoint_for_external_files_meta_check() {
 /**
  * Callbakc for the external-url endpoint.
  *
- * @param \WP_REST_Request $request The API request
+ * @param \WP_REST_Request $request The API request.
  *
  * @return mixed|\WP_REST_Response
  */

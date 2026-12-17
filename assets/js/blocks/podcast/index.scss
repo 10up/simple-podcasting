@@ -46,15 +46,15 @@ body.has-docked-top {
 		border-radius: 4px 4px 0 0;
 		max-width: initial;
 
-		& .wp-block-podcasting-podcast__container {
+		.wp-block-podcasting-podcast__container {
 			margin-bottom: 0;
 		}
 
-		& .wp-block-podcasting-podcast__details {
+		.wp-block-podcasting-podcast__details {
 			width: 100%;
 		}
 
-		& .wp-block-podcasting-podcast__toggle-details-button {
+		.wp-block-podcasting-podcast__toggle-details-button {
 			margin-bottom: 20px;
 		}
 	}
@@ -70,15 +70,15 @@ body.has-docked-top {
 		border-radius: 0 0 4px 4px;
 		max-width: initial;
 
-		& .wp-block-podcasting-podcast__container {
+		.wp-block-podcasting-podcast__container {
 			margin-bottom: 0;
 		}
 
-		& .wp-block-podcasting-podcast__details {
+		.wp-block-podcasting-podcast__details {
 			width: 100%;
 		}
 
-		& .wp-block-podcasting-podcast__toggle-details-button {
+		.wp-block-podcasting-podcast__toggle-details-button {
 			margin-bottom: 20px;
 		}
 	}
@@ -109,7 +109,7 @@ body.has-docked-top {
 	height: auto;
 	position: relative;
 
-	& img {
+	img {
 		display: block;
 		height: 100%;
 		object-fit: cover;
@@ -126,7 +126,7 @@ body.has-docked-top {
 	font-size: 0.875rem;
 	text-transform: uppercase;
 
-	& span {
+	span {
 		display: block;
 		margin-right: 6px;
 
@@ -159,7 +159,7 @@ body.has-docked-top {
 .wp-block-podcasting-podcast {
 	margin: 0;
 
-	& audio {
+	audio {
 		display: block;
 		width: 100%;
 	}

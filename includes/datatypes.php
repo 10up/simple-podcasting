@@ -487,13 +487,13 @@ add_action( 'simple_podcasting_custom_field_platform_fields', __NAMESPACE__ . '\
  *
  * @param \WP_Term $term The term object.
  */
-function add_podcasting_term_add_meta_fields( $term ) {
+function add_podcasting_term_add_meta_fields( $term ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Hook callback.
 	$podcasting_meta_fields = get_meta_fields();
 	foreach ( $podcasting_meta_fields as $field ) {
 		?>
 		<div class="form-field">
 			<label for="name" ><?php echo esc_html( $field['title'] ); ?></label>
-			<?php the_field( $field, '' ); ?>
+			<?php the_field( $field, '' ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.advanced_custom_fields_the_field -- The plugin's own the_field(), not ACF's. ?>
 		</div>
 		<?php
 	}
@@ -649,7 +649,7 @@ function the_field( $field, $value = '', $term_id = false ) {
 function save_podcasting_term_meta( $term_id ) {
 	$tax = get_taxonomy( PODCASTING_TAXONOMY_NAME );
 
-	if ( ! current_user_can( $tax->cap->edit_terms ) ) {
+	if ( ! current_user_can( $tax->cap->edit_terms ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- The show taxonomy's edit_terms capability.
 		return;
 	}
 
@@ -717,7 +717,7 @@ function add_podcasting_term_edit_meta_fields( $term ) {
 				><?php echo esc_html( $field['title'] ); ?></label>
 			</th>
 			<td>
-				<?php the_field( $field, $value, $term->term_id ); ?>
+				<?php the_field( $field, $value, $term->term_id ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.advanced_custom_fields_the_field -- The plugin's own the_field(), not ACF's. ?>
 			</td>
 		</tr>
 		<?php
@@ -798,7 +798,7 @@ add_filter( 'manage_' . PODCASTING_TAXONOMY_NAME . '_custom_column', __NAMESPACE
 /**
  * Add a custom column for the podcast feed link.
  *
- * @param array $columns An array of columns
+ * @param array $columns An array of columns.
  *
  * @return array
  */

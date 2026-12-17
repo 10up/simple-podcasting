@@ -15,7 +15,7 @@ namespace tenup_podcasting\upgrade;
 function maybe_flush_rewrite() {
 	$version = get_option( 'simple_podcasting_db_version' );
 	if ( ! $version || version_compare( '2.0', $version, '>=' ) ) {
-		flush_rewrite_rules();
+		flush_rewrite_rules(); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- One-time flush on upgrade to 2.0.
 		update_option( 'simple_podcasting_db_version', PODCASTING_VERSION );
 	}
 }

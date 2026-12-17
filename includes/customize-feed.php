@@ -224,7 +224,7 @@ function feed_item() {
 	} else {
 		$feed_item['summary'] = get_term_meta( $term->term_id, 'podcasting_summary', true );
 	}
-	$feed_item['summary'] = apply_filters( 'the_excerpt_rss', $feed_item['summary'] );
+	$feed_item['summary'] = apply_filters( 'the_excerpt_rss', $feed_item['summary'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core's feed excerpt filter.
 
 	$feed_item['subtitle'] = wp_trim_words( $feed_item['summary'], 10, '&#8230;' );
 
@@ -253,7 +253,7 @@ function feed_item() {
 	 */
 	$feed_item = apply_filters( 'simple_podcasting_feed_item', $feed_item, $post->ID, $term->term_id );
 
-	// Output enclosure if it's not present in the post
+	// Output enclosure if it's not present in the post.
 	$enclosure = get_post_meta( $post->ID, 'enclosure', true );
 	if ( empty( $enclosure ) ) {
 		display_rss_enclosure( $post );
@@ -321,6 +321,7 @@ function generate_categories() {
 		return false;
 	}
 
+	$categories   = array();
 	$categories[] = get_term_meta( $term->term_id, 'podcasting_category_1', true );
 	$categories[] = get_term_meta( $term->term_id, 'podcasting_category_2', true );
 	$categories[] = get_term_meta( $term->term_id, 'podcasting_category_3', true );

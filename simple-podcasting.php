@@ -91,7 +91,7 @@ endpoints\externalurl\setup();
  */
 function activate_plugin() {
 	create_podcasts_taxonomy();
-	\flush_rewrite_rules();
+	\flush_rewrite_rules(); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- Adds the show feed rewrite rules on activation.
 
 	$terms = get_terms(
 		array(

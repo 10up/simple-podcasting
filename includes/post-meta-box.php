@@ -104,8 +104,8 @@ function meta_box_html( $post ) {
 /**
  * Handle the post save event, saving any data from the meta box.
  *
- * @param  [type] $post_id [description]
- * @return [type]          [description]
+ * @param int $post_id The post ID.
+ * @return void
  */
 function save_meta_box( $post_id ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -170,7 +170,7 @@ function save_meta_box( $post_id ) {
 			update_post_meta( $post_id, 'podcast_duration', $podcast_meta['duration'] );
 			update_post_meta( $post_id, 'podcast_mime', $podcast_meta['mime'] );
 
-			// Add enclosure meta data
+			// Add enclosure meta data.
 			$enclosure = $podcast_meta['url'] . "\n" . $podcast_meta['filesize'] . "\n" . $podcast_meta['mime'];
 
 			update_post_meta( $post_id, 'enclosure', $enclosure );

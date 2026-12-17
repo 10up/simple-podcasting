@@ -9,7 +9,9 @@ import {
 	PanelRow,
 	RangeControl,
 	SearchControl,
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- No stable ItemGroup/Item yet.
 	__experimentalItemGroup as ItemGroup,
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- No stable ItemGroup/Item yet.
 	__experimentalItem as Item,
 	BaseControl,
 	Button,
@@ -156,6 +158,7 @@ function Edit( props ) {
 					) }
 				>
 					<PanelBody>
+						{ /* eslint-disable-next-line @wordpress/no-base-control-with-label-without-id -- Label-only heading; an id would add a label element (markup change). */ }
 						<BaseControl
 							label={ __( 'Icon size', 'simple-podcasting' ) }
 						/>
@@ -168,6 +171,7 @@ function Edit( props ) {
 								onChange={ setIconSize }
 							/>
 						</PanelRow>
+						{ /* eslint-disable-next-line @wordpress/no-base-control-with-label-without-id -- Label-only heading; an id would add a label element (markup change). */ }
 						<BaseControl
 							label={ __( 'Alignment', 'simple-podcasting' ) }
 						/>
@@ -218,6 +222,7 @@ function Edit( props ) {
 										target="_blank"
 										rel="noreferrer"
 									>
+										{ /* eslint-disable-next-line jsx-a11y/alt-text -- Adding alt text changes the markup; logged as a follow-up. */ }
 										<img
 											className={ `simple-pocasting__icon-size--${ iconSize }` }
 											src={ `${ podcastingPlatformVars.podcastingUrl }dist/images/icons/${ platform }/${ iconTheme }-100.png` }
@@ -249,6 +254,7 @@ function Edit( props ) {
 							onChange={ ( value ) => setSearchText( value ) }
 							value={ searchText }
 						/>
+						{ /* eslint-disable-next-line no-nested-ternary -- Unchanged pre-existing render logic. */ }
 						{ searchResults.length ? (
 							<div className="simple-podcasting__podcasting-search-results">
 								<ItemGroup isSeparated>
