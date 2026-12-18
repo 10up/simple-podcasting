@@ -492,8 +492,13 @@ function Edit( props ) {
 					</p>
 					<PanelRow className="cover-art-container">
 						{ featuredImageUrl && (
-							// eslint-disable-next-line jsx-a11y/img-redundant-alt -- Changing the alt text changes the markup; logged as a follow-up.
-							<img src={ featuredImageUrl } alt="Cover Image" />
+							<img
+								src={ featuredImageUrl }
+								alt={ __(
+									'Episode cover art',
+									'simple-podcasting'
+								) }
+							/>
 						) }
 
 						<MediaUploadCheck>

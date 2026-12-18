@@ -166,9 +166,8 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 						<SelectControl
 							className="podcasting__modal-category-field"
 							label={ __( 'Category*', 'simple-podcasting' ) }
-							// eslint-disable-next-line @wordpress/i18n-no-collapsible-whitespace -- Fixing the double space would drop the string's existing translations.
 							help={ __(
-								'Select the category listeners will use to discover your show when browsing  podcatchers. You can also add subcategories later.',
+								'Select the category listeners will use to discover your show when browsing podcatchers. You can also add subcategories later.',
 								'simple-podcasting'
 							) }
 							options={ categoriesOptions }
@@ -210,13 +209,12 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 								value={ coverId }
 								render={ ( { open } ) => (
 									<>
-										{ /* eslint-disable-next-line @wordpress/no-base-control-with-label-without-id -- Label-only heading; an id would add a label element (markup change). */ }
-										<BaseControl
-											label={ __(
+										<BaseControl.VisualLabel>
+											{ __(
 												'Cover Image*',
 												'simple-podcasting'
 											) }
-										/>
+										</BaseControl.VisualLabel>
 										<Flex justify="normal">
 											<FlexItem>
 												<Button
@@ -262,9 +260,9 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 													marginTop: '1rem',
 												} }
 											>
-												{ /* eslint-disable-next-line jsx-a11y/alt-text -- Adding alt text changes the markup; logged as a follow-up. */ }
 												<img
 													src={ coverUrl }
+													alt=""
 													style={ { width: '100%' } }
 												/>
 											</div>

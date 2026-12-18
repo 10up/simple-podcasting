@@ -204,7 +204,8 @@ function register_podcast_platforms_block() {
 		'podcast-platforms-block-editor',
 		'podcastingPlatformVars',
 		array(
-			'podcastingUrl' => PODCASTING_URL,
+			'podcastingUrl'  => PODCASTING_URL,
+			'platformTitles' => wp_list_pluck( \tenup_podcasting\get_supported_platforms(), 'title' ),
 		)
 	);
 
