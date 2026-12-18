@@ -45,7 +45,7 @@ use tenup_podcasting\admin\Onboarding;
 	<div class="simple-podcasting__panel simple-podcasting__panel--right">
 		<div class="simple-podcasting__podcast-block-preview">
 			<img
-				srcset="<?php echo esc_url( PODCASTING_URL . 'dist/assets/images/podcast-block-preview.png' ); ?>, <?php echo esc_url( PODCASTING_URL . 'dist/assets/images/podcast-block-preview@2x.png' ); ?> 2x"
+				srcset="<?php echo esc_url( PODCASTING_URL . 'dist/assets/images/podcast-block-preview.png' ); ?>, <?php echo esc_url( PODCASTING_URL . 'dist/assets/images/podcast-block-preview-2x.png' ); ?> 2x"
 				src="<?php echo esc_url( PODCASTING_URL . 'dist/assets/images/podcast-block-preview.png' ); ?>"
 			/>
 		</div>

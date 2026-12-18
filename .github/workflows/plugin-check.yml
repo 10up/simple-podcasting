@@ -46,6 +46,3 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: simple-podcasting
-          # badly_named_files: dist/assets/images/podcast-block-preview@2x.png, the retina image the onboarding srcset names.
-          ignore-codes: |
-            badly_named_files
