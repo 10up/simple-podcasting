@@ -13,8 +13,7 @@ parameters:
 		reportWrongPhpDocTypeInVarTag: true
 
 		# Configuration
-		# Level 5 needs the register_term_meta() auth_callback in includes/datatypes.php to be callable.
-		level: 4
+		level: 6
 		phpVersion:
 			min: 80200
 			max: 80500

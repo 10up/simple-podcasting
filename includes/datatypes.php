@@ -103,7 +103,7 @@ function register_meta() {
 			'show_in_rest'      => true,
 			'type'              => 'string',
 			'single'            => true,
-			'auth_callback'     => 'podcasting_term_auth_callback',
+			'auth_callback'     => __NAMESPACE__ . '\\podcasting_term_auth_callback',
 			'sanitize_callback' => function ( $val ) {
 				return sanitize_text_field( wp_unslash( $val ) );
 			},
@@ -117,7 +117,7 @@ function register_meta() {
 			'show_in_rest'      => true,
 			'type'              => 'string',
 			'single'            => true,
-			'auth_callback'     => 'podcasting_term_auth_callback',
+			'auth_callback'     => __NAMESPACE__ . '\\podcasting_term_auth_callback',
 			'sanitize_callback' => function ( $val ) {
 				return sanitize_text_field( wp_unslash( $val ) );
 			},
@@ -131,7 +131,7 @@ function register_meta() {
 			'show_in_rest'      => true,
 			'type'              => 'string',
 			'single'            => true,
-			'auth_callback'     => 'podcasting_term_auth_callback',
+			'auth_callback'     => __NAMESPACE__ . '\\podcasting_term_auth_callback',
 			'sanitize_callback' => function ( $val ) {
 				return sanitize_text_field( wp_unslash( $val ) );
 			},
@@ -145,7 +145,7 @@ function register_meta() {
 			'show_in_rest'      => true,
 			'type'              => 'number',
 			'single'            => true,
-			'auth_callback'     => 'podcasting_term_auth_callback',
+			'auth_callback'     => __NAMESPACE__ . '\\podcasting_term_auth_callback',
 			'sanitize_callback' => function ( $val ) {
 				return absint( wp_unslash( $val ) );
 			},
@@ -159,7 +159,7 @@ function register_meta() {
 			'show_in_rest'      => true,
 			'type'              => 'string',
 			'single'            => true,
-			'auth_callback'     => 'podcasting_term_auth_callback',
+			'auth_callback'     => __NAMESPACE__ . '\\podcasting_term_auth_callback',
 			'sanitize_callback' => function ( $val ) {
 				return filter_var( $val, FILTER_VALIDATE_URL );
 			},
