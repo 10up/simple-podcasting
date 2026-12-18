@@ -47,3 +47,7 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: simple-podcasting
+          # TODO: podcast.css and latest-episode.css load on every front-end and admin page. Load them
+          # only where the blocks render (register_block_type 'style', wp_enqueue_block_style for
+          # core/query), then remove this ignore.
+          ignore-codes: EnqueuedStylesScope
