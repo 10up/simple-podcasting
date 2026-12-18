@@ -34,7 +34,7 @@ if ( ! $podcasting_post_object instanceof WP_Post ) {
 		printf(
 			/* translators: %s: The page title */
 			esc_html__( 'Transcript - %s', 'simple-podcasting' ),
-			wp_strip_all_tags( get_the_title( $podcasting_post_object ) ) // phpcs:ignore WordPress.Security.EscapeOutput
+			esc_html( wp_strip_all_tags( get_the_title( $podcasting_post_object ) ) )
 		);
 		?>
 	</title>
