@@ -209,12 +209,14 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 								value={ coverId }
 								render={ ( { open } ) => (
 									<>
-										<BaseControl.VisualLabel>
-											{ __(
-												'Cover Image*',
-												'simple-podcasting'
-											) }
-										</BaseControl.VisualLabel>
+										<BaseControl>
+											<BaseControl.VisualLabel>
+												{ __(
+													'Cover Image*',
+													'simple-podcasting'
+												) }
+											</BaseControl.VisualLabel>
+										</BaseControl>
 										<Flex justify="normal">
 											<FlexItem>
 												<Button

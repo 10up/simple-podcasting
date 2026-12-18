@@ -192,9 +192,11 @@ function Edit( props ) {
 					) }
 				>
 					<PanelBody>
-						<BaseControl.VisualLabel>
-							{ __( 'Icon size', 'simple-podcasting' ) }
-						</BaseControl.VisualLabel>
+						<BaseControl>
+							<BaseControl.VisualLabel>
+								{ __( 'Icon size', 'simple-podcasting' ) }
+							</BaseControl.VisualLabel>
+						</BaseControl>
 						<PanelRow>
 							<RangeControl
 								min={ 16 }
@@ -204,9 +206,11 @@ function Edit( props ) {
 								onChange={ setIconSize }
 							/>
 						</PanelRow>
-						<BaseControl.VisualLabel>
-							{ __( 'Alignment', 'simple-podcasting' ) }
-						</BaseControl.VisualLabel>
+						<BaseControl>
+							<BaseControl.VisualLabel>
+								{ __( 'Alignment', 'simple-podcasting' ) }
+							</BaseControl.VisualLabel>
+						</BaseControl>
 						<PanelRow>
 							<ButtonGroup>
 								<Button
