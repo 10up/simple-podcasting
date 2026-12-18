@@ -4,15 +4,22 @@
  *
  * @package tenup_podcasting
  *
- * @var array    $attributes Block attributes.
- * @var string   $content    Block content.
- * @var WP_Block $block      Block instance.
- * @var array    $context    Block context.
+ * @var array<string, mixed> $attributes Block attributes.
+ * @var string               $content    Block content.
+ * @var \WP_Block            $block      Block instance.
+ * @var array<string, mixed> $context    Block context.
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// Included from render() in blocks.php, so these variables are local to that function.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited
+
 $attributes = wp_parse_args(
-	$attributes ?? [],
-	[
+	$attributes ?? array(),
+	array(
 		'id'                   => null,
 		'caption'              => '',
 		'displayDuration'      => false,
@@ -24,14 +31,14 @@ $attributes = wp_parse_args(
 		'displayEpisodeNumber' => false,
 		'displayEpisodeType'   => false,
 		'isDocked'             => 'none',
-	]
+	)
 );
 
 if ( ! $attributes['id'] ) {
 	return;
 }
 
-$post_id        = get_the_id();
+$post_id        = get_the_ID();
 $podcast_shows  = get_the_terms( $post_id, 'podcasting_podcasts' );
 $podcast_show   = $podcast_shows ? $podcast_shows[0] : '';
 $show_name      = $podcast_show ? $podcast_show->name : '';
@@ -54,7 +61,7 @@ if ( is_a( $podcast_show, 'WP_Term' ) ) {
  */
 $is_docked = ! is_singular() ? 'none' : $attributes['isDocked'];
 
-// Output the body class based on isDocked value
+// Output the body class based on isDocked value.
 $body_class = '';
 if ( 'top' === $is_docked ) {
 	$body_class = 'has-docked-top';

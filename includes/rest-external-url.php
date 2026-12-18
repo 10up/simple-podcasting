@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\endpoints\externalurl;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Hook into admin_init action
  *
@@ -26,6 +30,8 @@ function setup() {
 
 /**
  * Define the endpoint being used to retrieve and fill files ize, mime, and duration for external URLs
+ *
+ * @return void
  */
 function define_endpoint_for_external_files_meta_check() {
 
@@ -51,12 +57,13 @@ function define_endpoint_for_external_files_meta_check() {
 /**
  * Callbakc for the external-url endpoint.
  *
- * @param \WP_REST_Request $request The API request
+ * @param \WP_REST_Request $request The API request.
  *
  * @return mixed|\WP_REST_Response
  */
 function handle_request( \WP_REST_Request $request ) {
 
+	$response     = null;
 	$url          = $request['url'];
 	$cache_key    = 'spc_external_url_' . md5( $url );
 	$podcast_meta = get_transient( $cache_key );

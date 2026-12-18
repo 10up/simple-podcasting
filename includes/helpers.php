@@ -7,12 +7,16 @@
 
 namespace tenup_podcasting\helpers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Retrieve the enclosure and return the meta
  *
  * @param string $url The podcast url.
  *
- * @return array
+ * @return array<string, mixed>|null The episode details, or null when the URL has no headers.
  */
 function get_podcast_meta_from_url( $url ) {
 
@@ -71,12 +75,15 @@ function get_podcast_meta_from_url( $url ) {
 
 		return $podcast_meta;
 	}
+
+	return null;
 }
 
 /**
  * Delete all podcast meta for a post.
  *
  * @param int $post_id Post ID.
+ * @return void
  */
 function delete_all_podcast_meta( $post_id ) {
 	if ( metadata_exists( 'post', $post_id, 'podcast_url' ) ) {

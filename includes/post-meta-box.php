@@ -7,8 +7,14 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add a Podcasting metabox to the post edit screen.
+ *
+ * @return void
  */
 function add_podcasting_meta_box() {
 	add_meta_box(
@@ -28,7 +34,8 @@ add_action( 'add_meta_boxes', __NAMESPACE__ . '\add_podcasting_meta_box' );
 /**
  * Output the Podcasting meta box.
  *
- * @param  object WP_Post $post The current post.
+ * @param  \WP_Post $post The current post.
+ * @return void
  */
 function meta_box_html( $post ) {
 	$podcast_url       = get_post_meta( $post->ID, 'podcast_url', true );
@@ -104,8 +111,8 @@ function meta_box_html( $post ) {
 /**
  * Handle the post save event, saving any data from the meta box.
  *
- * @param  [type] $post_id [description]
- * @return [type]          [description]
+ * @param int $post_id The post ID.
+ * @return void
  */
 function save_meta_box( $post_id ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -170,7 +177,7 @@ function save_meta_box( $post_id ) {
 			update_post_meta( $post_id, 'podcast_duration', $podcast_meta['duration'] );
 			update_post_meta( $post_id, 'podcast_mime', $podcast_meta['mime'] );
 
-			// Add enclosure meta data
+			// Add enclosure meta data.
 			$enclosure = $podcast_meta['url'] . "\n" . $podcast_meta['filesize'] . "\n" . $podcast_meta['mime'];
 
 			update_post_meta( $post_id, 'enclosure', $enclosure );
@@ -189,6 +196,7 @@ add_action( 'save_post_post', __NAMESPACE__ . '\save_meta_box' );
  * Enqueue helper script for the post edit and new post screens.
  *
  * @param  string $hook_suffix The current admin page.
+ * @return void
  */
 function edit_post_enqueues( $hook_suffix ) {
 	$screens = array(

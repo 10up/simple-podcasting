@@ -4,15 +4,8 @@ jQuery( document ).ready( function ( $ ) {
 
 		const $this = $( this ),
 			$input = $( 'input#podcasting-enclosure-url' );
-		let mediaUploader;
 
-		// If the uploader object has already been created, reopen the dialog.
-		if ( mediaUploader ) {
-			mediaUploader.open();
-			return;
-		}
-
-		mediaUploader = wp.media.frames.file_frame = wp.media( {
+		const mediaUploader = ( wp.media.frames.file_frame = wp.media( {
 			title: $this.data( 'modalTitle' ),
 			button: {
 				text: $this.data( 'modalButton' ),
@@ -21,7 +14,7 @@ jQuery( document ).ready( function ( $ ) {
 				type: 'audio',
 			},
 			multiple: false,
-		} );
+		} ) );
 
 		mediaUploader.off( 'select' );
 		mediaUploader.on( 'select', function () {

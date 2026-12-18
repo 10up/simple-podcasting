@@ -4,11 +4,15 @@
  *
  * @package tenup_podcasting
  *
- * @var array    $attributes Block attributes.
- * @var string   $content    Block content.
- * @var WP_Block $block      Block instance.
- * @var array    $context    Block context.
+ * @var array<string, mixed> $attributes Block attributes.
+ * @var string               $content    Block content.
+ * @var \WP_Block            $block      Block instance.
+ * @var array<string, mixed> $context    Block context.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 use function tenup_podcasting\transcripts\get_transcript_link_from_post;
 
