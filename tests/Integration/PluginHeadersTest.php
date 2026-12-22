@@ -32,8 +32,8 @@ class PluginHeadersTests extends TestCase {
 		'Stable tag'        => self::REQUIRED,
 		'License'           => self::REQUIRED,
 		'License URI'       => self::OPTIONAL,
-		'Requires at least' => self::REQUIRED, // Opinionated: Allows out of release cycle bumps.
-		'Requires PHP'      => self::REQUIRED, // Opinionated: Allows out of release cycle bumps.
+		'Requires at least' => self::FORBIDDEN,
+		'Requires PHP'      => self::FORBIDDEN,
 
 		// Plugin file headers that do not belong in the readme.
 		'Plugin Name'       => self::FORBIDDEN,
@@ -74,8 +74,8 @@ class PluginHeadersTests extends TestCase {
 		'Tags'              => self::FORBIDDEN,
 		'Donate link'       => self::FORBIDDEN,
 		'Stable tag'        => self::FORBIDDEN,
-		'Requires PHP'      => self::FORBIDDEN, // Opinionated: Allows out of release cycle bumps.
-		'Requires at least' => self::FORBIDDEN, // Opinionated: Allows out of release cycle bumps.
+		'Requires PHP'      => self::REQUIRED,
+		'Requires at least' => self::REQUIRED,
 
 		/*
 		 * Opinionated: Allowed by the spec.
@@ -409,8 +409,8 @@ class PluginHeadersTests extends TestCase {
 	}
 
 	/**
-	 * Test minimum PHP requirement matches across composer.json, readme.txt,
-	 * and minimum_php_requirement() in the plugin file.
+	 * Test minimum PHP requirement matches across composer.json, the plugin
+	 * file header, and minimum_php_requirement() in the plugin file.
 	 */
 	public function test_minimum_php_requirement_matches_across_files() {
 		$composer_file = self::PLUGIN_ROOT_DIR . '/composer.json';
@@ -428,8 +428,8 @@ class PluginHeadersTests extends TestCase {
 		$this->assertNotEmpty( $composer_match, 'Unable to parse PHP minimum version from composer.json require.php.' );
 		$composer_min_php = $composer_match[0];
 
-		$this->assertArrayHasKey( 'Requires PHP', self::$defined_readme_headers, "The readme.txt header 'Requires PHP' is missing." );
-		$readme_min_php = self::$defined_readme_headers['Requires PHP'];
+		$this->assertArrayHasKey( 'Requires PHP', self::$defined_plugin_headers, "The plugin file header 'Requires PHP' is missing." );
+		$header_min_php = self::$defined_plugin_headers['Requires PHP'];
 
 		$plugin_contents = file_get_contents( $plugin_file );
 		$this->assertNotFalse( $plugin_contents, 'Unable to read plugin file.' );
@@ -439,7 +439,7 @@ class PluginHeadersTests extends TestCase {
 		$this->assertNotEmpty( $plugin_match, 'Unable to parse minimum_php_requirement() return value from plugin file.' );
 		$function_min_php = $plugin_match[1];
 
-		$this->assertSame( $function_min_php, $readme_min_php, 'Minimum PHP version mismatch between minimum_php_requirement() and readme.txt Requires PHP.' );
+		$this->assertSame( $function_min_php, $header_min_php, 'Minimum PHP version mismatch between minimum_php_requirement() and the plugin file Requires PHP header.' );
 		$this->assertSame( $function_min_php, $composer_min_php, 'Minimum PHP version mismatch between minimum_php_requirement() and composer.json require.php.' );
 	}
 
