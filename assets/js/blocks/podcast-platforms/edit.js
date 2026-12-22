@@ -9,7 +9,9 @@ import {
 	PanelRow,
 	RangeControl,
 	SearchControl,
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- No stable ItemGroup/Item yet.
 	__experimentalItemGroup as ItemGroup,
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- No stable ItemGroup/Item yet.
 	__experimentalItem as Item,
 	BaseControl,
 	Button,
@@ -146,19 +148,55 @@ function Edit( props ) {
 
 	const platformSlugs = Object.keys( platforms );
 
+	const renderSearchResults = () => {
+		if ( searchResults.length ) {
+			return (
+				<div className="simple-podcasting__podcasting-search-results">
+					<ItemGroup isSeparated>
+						{ searchResults.map( ( result ) => (
+							<Item
+								key={ result.id }
+								className="simple-podcasting__podcast-search-results"
+								onClick={ () => onShowSelect( result.id ) }
+							>
+								{ result.title }
+							</Item>
+						) ) }
+					</ItemGroup>
+				</div>
+			);
+		}
+
+		if ( isSearchCompleted ) {
+			return (
+				<div className="simple-podcasting__podcasting-search-results">
+					<ItemGroup isSeparated>
+						<Item>
+							{ __( 'No results found.', 'simple-podcasting' ) }
+						</Item>
+					</ItemGroup>
+				</div>
+			);
+		}
+
+		return null;
+	};
+
 	return (
 		<>
 			<InspectorControls>
 				<Panel
 					header={ __(
 						'Customization Controls',
-						'simple-podacsting'
+						'simple-podcasting'
 					) }
 				>
 					<PanelBody>
-						<BaseControl
-							label={ __( 'Icon size', 'simple-podcasting' ) }
-						/>
+						<BaseControl>
+							<BaseControl.VisualLabel>
+								{ __( 'Icon size', 'simple-podcasting' ) }
+							</BaseControl.VisualLabel>
+						</BaseControl>
 						<PanelRow>
 							<RangeControl
 								min={ 16 }
@@ -168,9 +206,11 @@ function Edit( props ) {
 								onChange={ setIconSize }
 							/>
 						</PanelRow>
-						<BaseControl
-							label={ __( 'Alignment', 'simple-podcasting' ) }
-						/>
+						<BaseControl>
+							<BaseControl.VisualLabel>
+								{ __( 'Alignment', 'simple-podcasting' ) }
+							</BaseControl.VisualLabel>
+						</BaseControl>
 						<PanelRow>
 							<ButtonGroup>
 								<Button
@@ -220,6 +260,10 @@ function Edit( props ) {
 									>
 										<img
 											className={ `simple-pocasting__icon-size--${ iconSize }` }
+											alt={
+												podcastingPlatformVars
+													.platformTitles[ platform ]
+											}
 											src={ `${ podcastingPlatformVars.podcastingUrl }dist/images/icons/${ platform }/${ iconTheme }-100.png` }
 										/>
 									</a>
@@ -249,34 +293,7 @@ function Edit( props ) {
 							onChange={ ( value ) => setSearchText( value ) }
 							value={ searchText }
 						/>
-						{ searchResults.length ? (
-							<div className="simple-podcasting__podcasting-search-results">
-								<ItemGroup isSeparated>
-									{ searchResults.map( ( result ) => (
-										<Item
-											key={ result.id }
-											className="simple-podcasting__podcast-search-results"
-											onClick={ () =>
-												onShowSelect( result.id )
-											}
-										>
-											{ result.title }
-										</Item>
-									) ) }
-								</ItemGroup>
-							</div>
-						) : ! searchResults.length && isSearchCompleted ? (
-							<div className="simple-podcasting__podcasting-search-results">
-								<ItemGroup isSeparated>
-									<Item>
-										{ __(
-											'No results found.',
-											'simple-podcasting'
-										) }
-									</Item>
-								</ItemGroup>
-							</div>
-						) : null }
+						{ renderSearchResults() }
 					</div>
 				) : null }
 			</div>

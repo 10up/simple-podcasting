@@ -17,15 +17,33 @@
     "php": ">=8.2"
   },
   "require-dev": {
-    "10up/phpcs-composer": "^3.0",
+    "automattic/vipwpcs": "^3.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+    "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan": "^2.3.5",
+    "phpstan/phpstan-deprecation-rules": "^2.0.7",
+    "phpstan/phpstan-phpunit": "^2.1.7",
     "phpunit/phpunit": "^9.6",
-    "phpcompatibility/php-compatibility": "10.0.0-alpha2 as 9.99.99",
-    "yoast/phpunit-polyfills": "^4.0",
-    "wp-phpunit/wp-phpunit": "^7.1"
+    "szepeviktor/phpstan-wordpress": "^2.0.5",
+    "wp-coding-standards/wpcs": "^3.4",
+    "wp-phpunit/wp-phpunit": "^7.2",
+    "yoast/phpunit-polyfills": "^4.0"
   },
+  "scripts": {
+    "format": "phpcbf --standard=phpcs.xml.dist",
+    "lint": "phpcs --standard=phpcs.xml.dist",
+    "phpstan": "phpstan analyse --memory-limit=2G"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "config": {
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    },
+    "platform": {
+      "php": "8.2"
     }
   }
 }

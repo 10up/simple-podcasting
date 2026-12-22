@@ -1,0 +1,35 @@
+parameters:
+		# Rules
+		treatPhpDocTypesAsCertain: false
+		inferPrivatePropertyTypeFromConstructor: true
+		checkExplicitMixedMissingReturn: true
+		checkFunctionNameCase: true
+		checkInternalClassCaseSensitivity: true
+		checkTooWideReturnTypesInProtectedAndPublicMethods: true
+		polluteScopeWithAlwaysIterableForeach: false
+		polluteScopeWithLoopInitialAssignments: false
+		reportAlwaysTrueInLastCondition: true
+		reportStaticMethodSignatures: true
+		reportWrongPhpDocTypeInVarTag: true
+
+		# Configuration
+		level: 6
+		phpVersion:
+			min: 80200
+			max: 80500
+		tmpDir: tests/_output/phpstan
+		bootstrapFiles:
+				- simple-podcasting.php
+		# The bootstrap runs the main file against the WordPress stubs, where plugin_dir_url() returns null.
+		dynamicConstantNames:
+			PODCASTING_URL: string
+		paths:
+				- simple-podcasting.php
+				- includes/
+				- templates/
+		excludePaths:
+			analyse:
+				- tests/
+				- vendor/
+			analyseAndScan:
+				- node_modules (?)

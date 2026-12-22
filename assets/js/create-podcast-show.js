@@ -167,7 +167,7 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 							className="podcasting__modal-category-field"
 							label={ __( 'Category*', 'simple-podcasting' ) }
 							help={ __(
-								'Select the category listeners will use to discover your show when browsing  podcatchers. You can also add subcategories later.',
+								'Select the category listeners will use to discover your show when browsing podcatchers. You can also add subcategories later.',
 								'simple-podcasting'
 							) }
 							options={ categoriesOptions }
@@ -209,12 +209,14 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 								value={ coverId }
 								render={ ( { open } ) => (
 									<>
-										<BaseControl
-											label={ __(
-												'Cover Image*',
-												'simple-podcasting'
-											) }
-										/>
+										<BaseControl>
+											<BaseControl.VisualLabel>
+												{ __(
+													'Cover Image*',
+													'simple-podcasting'
+												) }
+											</BaseControl.VisualLabel>
+										</BaseControl>
 										<Flex justify="normal">
 											<FlexItem>
 												<Button
@@ -262,6 +264,7 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 											>
 												<img
 													src={ coverUrl }
+													alt=""
 													style={ { width: '100%' } }
 												/>
 											</div>
@@ -313,26 +316,24 @@ const CreatePodcastShowModal = ( { isModalOpen, closeModal } ) => {
 };
 
 const CreatePodcastShowPlugin = () => {
-	const { allPodcasts, attachedPodcasts, currentPostId } = useSelect(
-		( select ) => {
-			const { getEntityRecords } = select( coreDataStore );
-			const { getCurrentPostId } = select( editorStore );
+	const { allPodcasts, currentPostId } = useSelect( ( select ) => {
+		const { getEntityRecords } = select( coreDataStore );
+		const { getCurrentPostId } = select( editorStore );
 
-			return {
-				allPodcasts:
-					getEntityRecords(
-						'taxonomy',
-						'podcasting_podcasts',
-						DEFAULT_QUERY
-					) || [],
-				attachedPodcasts:
-					getEntityRecords( 'taxonomy', 'podcasting_podcasts', {
-						post: getCurrentPostId(),
-					} ) || [],
-				currentPostId: getCurrentPostId(),
-			};
-		}
-	);
+		return {
+			allPodcasts:
+				getEntityRecords(
+					'taxonomy',
+					'podcasting_podcasts',
+					DEFAULT_QUERY
+				) || [],
+			attachedPodcasts:
+				getEntityRecords( 'taxonomy', 'podcasting_podcasts', {
+					post: getCurrentPostId(),
+				} ) || [],
+			currentPostId: getCurrentPostId(),
+		};
+	} );
 
 	// Remove the default 'Podcast' taxonomy panel.
 	useEffect( () => {

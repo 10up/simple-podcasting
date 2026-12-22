@@ -5,10 +5,15 @@
  * @package tenup_podcasting
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <div id="simple-podcasting__onboarding-header">
 	<div id="simple-podcasting__branding">
 		<div id="simple-podcasting__logo">
+			<?php // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- The plugin's WordPress.org icon; logged to bundle it instead. ?>
 			<img src="https://ps.w.org/simple-podcasting/assets/icon-128x128.png" />
 		</div>
 		<div id="simple-podcasting__plugin-name">

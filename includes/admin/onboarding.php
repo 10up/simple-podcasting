@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Adds methods required for handling the onboarding wizard.
  */
@@ -44,15 +48,17 @@ class Onboarding {
 
 	/**
 	 * Registers a hidden sub menu page for the onboarding wizard.
+	 *
+	 * @return void
 	 */
 	public function register_onoarding_page() {
 		$taxonomy = get_taxonomy( PODCASTING_TAXONOMY_NAME );
 
 		add_submenu_page(
 			'admin.php',
-			esc_html__( 'Simple Podcasting Onboarding' ),
+			esc_html__( 'Simple Podcasting Onboarding', 'simple-podcasting' ),
 			'',
-			$taxonomy ? $taxonomy->cap->manage_terms : 'manage_options',
+			$taxonomy ? $taxonomy->cap->manage_terms : 'manage_options', // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- The show taxonomy's manage_terms capability.
 			'simple-podcasting-onboarding',
 			array( $this, 'render_page_contents' )
 		);
@@ -66,6 +72,8 @@ class Onboarding {
 
 	/**
 	 * Renders the page content for the onboarding wizard.
+	 *
+	 * @return void
 	 */
 	public function render_page_contents() {
 		$step = filter_input( INPUT_GET, 'step', FILTER_VALIDATE_INT );
@@ -74,15 +82,15 @@ class Onboarding {
 			$step = 1;
 		}
 
-		require_once 'views/onboarding-header.php';
+		require_once __DIR__ . '/views/onboarding-header.php';
 
 		switch ( $step ) {
 			case 1:
-				require_once 'views/onboarding-page-one.php';
+				require_once __DIR__ . '/views/onboarding-page-one.php';
 				break;
 
 			case 2:
-				require_once 'views/onboarding-page-two.php';
+				require_once __DIR__ . '/views/onboarding-page-two.php';
 				break;
 
 			default:
@@ -92,11 +100,13 @@ class Onboarding {
 
 	/**
 	 * Onboarding data saving handler.
+	 *
+	 * @return void
 	 */
 	public function onboarding_action_handler() {
 		$taxonomy = get_taxonomy( PODCASTING_TAXONOMY_NAME );
 
-		if ( ! $taxonomy || ! current_user_can( $taxonomy->cap->edit_terms ) ) {
+		if ( ! $taxonomy || ! current_user_can( $taxonomy->cap->edit_terms ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- The show taxonomy's edit_terms capability.
 			return;
 		}
 
@@ -135,8 +145,6 @@ class Onboarding {
 	}
 }
 
-$onbarding_status = get_option( 'simple_podcasting_onboarding', '' );
-
-if ( Onboarding::STATUS_COMPLETED !== $onbarding_status ) {
+if ( Onboarding::STATUS_COMPLETED !== get_option( 'simple_podcasting_onboarding', '' ) ) {
 	new Onboarding();
 }

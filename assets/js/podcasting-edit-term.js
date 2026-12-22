@@ -42,18 +42,18 @@ jQuery( document ).ready( function ( $ ) {
 	$( 'input.podcasting-media-button' ).on( 'click', function ( e ) {
 		e.preventDefault();
 
+		// If the uploader object has already been created, reopen the dialog.
+		if ( mediaUploader ) {
+			mediaUploader.open();
+			return;
+		}
+
 		const $button = $( e.currentTarget ),
 			$hidden = $( document.getElementById( $button.data( 'slug' ) ) ),
 			$wrapper = $button.parents( '.media-wrapper' ),
 			$image = $wrapper.find( 'img' ),
 			$existing = $wrapper.find( '.podasting-existing-image' ),
 			$upload = $wrapper.find( '.podcasting-upload-image' );
-
-		// If the uploader object has already been created, reopen the dialog.
-		if ( mediaUploader ) {
-			mediaUploader.open();
-			return;
-		}
 		// Extend the wp.media object.
 
 		mediaUploader = wp.media.frames.file_frame = wp.media( {

@@ -7,6 +7,7 @@
 }
 
 #simple-podcasting {
+
 	&__onboarding-header {
 		width: 100%;
 		height: 79px;
@@ -19,7 +20,7 @@
 		background-color: #fff;
 		border-bottom: 1px solid #c0c0c1;
 
-		& > * {
+		> * {
 			flex-grow: 1;
 			flex-basis: 0;
 		}
@@ -32,7 +33,7 @@
 
 	&__header-title {
 		text-align: center;
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 17.8983px;
@@ -50,7 +51,7 @@
 
 	&__plugin-name {
 		margin-left: 11px;
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 17.8983px;
@@ -58,6 +59,7 @@
 	}
 
 	&__header-controls {
+
 		.simple-podcasting__btn {
 			float: right;
 		}
@@ -65,7 +67,7 @@
 
 	&__page-title {
 		margin-bottom: 30px;
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 22px;
@@ -89,6 +91,7 @@
 	}
 
 	&__cover-image-preview {
+
 		img {
 			display: block;
 			max-width: 256px;
@@ -120,7 +123,7 @@
 		textarea {
 			width: 100%;
 			padding: 11px 7px 10px 13px;
-			background: #FFFFFF;
+			background: #fff;
 			border: 1px solid #828282;
 			border-radius: 5px;
 		}
@@ -128,7 +131,7 @@
 		select {
 			padding: 11px 7px 10px 13px;
 			width: 320px;
-			background: #FFFFFF;
+			background: #fff;
 			border: 1px solid #828282;
 			border-radius: 5px;
 		}
@@ -136,7 +139,7 @@
 
 	&__setting-label {
 		display: block;
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 16px;
@@ -145,7 +148,7 @@
 	}
 
 	&__setting-description {
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 400;
 		font-size: 14px;
@@ -155,7 +158,7 @@
 	}
 
 	&__panel {
-		font-family: 'Roboto';
+		font-family: Roboto, sans-serif;
 		font-style: normal;
 		font-weight: 400;
 		font-size: 16px;
@@ -164,7 +167,7 @@
 		flex-basis: 0;
 
 		p {
-			font-family: 'Roboto';
+			font-family: Roboto, sans-serif;
 			font-style: normal;
 			font-weight: 400;
 			font-size: 16px;
@@ -184,7 +187,7 @@
 	&__podcast-block-preview {
 		width: 468px;
 		float: right;
-		box-shadow: 0px 0px 26px 8px rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0 26px 8px rgba(0, 0, 0, 0.05);
 
 		img {
 			display: block;
@@ -203,7 +206,7 @@
 		a {
 			letter-spacing: 1px;
 			text-decoration-line: underline;
-			color: #4F4F4F !important;
+			color: #4f4f4f !important;
 		}
 	}
 }
@@ -215,7 +218,7 @@
 	border-radius: 3px;
 	padding: 12px 40px;
 
-	font-family: 'Roboto';
+	font-family: Roboto, sans-serif;
 	font-style: normal;
 	font-weight: 700;
 	font-size: 14px;
@@ -226,14 +229,14 @@
 	cursor: pointer;
 
 	&--ghost {
-		border: 1px solid #000000;
+		border: 1px solid #000;
 		background-color: rgba(0, 0, 0, 0);
 		color: #000;
 	}
 
 	&--black {
-		background: #4F4F4F;
+		background: #4f4f4f;
 		border-radius: 3px;
-		color: #FFFFFF;
+		color: #fff;
 	}
 }

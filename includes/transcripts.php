@@ -7,6 +7,10 @@
 
 namespace tenup_podcasting\transcripts;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use DOMDocument;
 use WP_Post;
 
@@ -14,9 +18,9 @@ use WP_Post;
  * Adds transcript query var.
  * Used to indicate that the transcript template should be rendered.
  *
- * @param array $vars Array of existing query vars.
+ * @param string[] $vars Array of existing query vars.
  *
- * @return array
+ * @return string[]
  */
 function query_vars( $vars ) {
 	$vars[] = 'podcast-transcript';
@@ -96,9 +100,9 @@ add_filter( 'taxonomy_template', __NAMESPACE__ . '\\template', 10, 1 );
 /**
  * Adds rewrite rule to podcasts.
  *
- * @param array $rules Array of redirect rules.
+ * @param array<string, string> $rules Array of redirect rules.
  *
- * @return array
+ * @return array<string, string>
  */
 function rewrite_rules( $rules ) {
 	$rules['^podcasts/([^/]+)/([^/]+)/transcript'] = 'index.php?podcast-transcript=1&podcasting_podcasts=$matches[1]&podcasting-episode=$matches[2]';
@@ -109,9 +113,9 @@ add_filter( 'podcasting_podcasts_rewrite_rules', __NAMESPACE__ . '\\rewrite_rule
 /**
  * Get the transcript link from a post object
  *
- * @param WP_Post $post Post object.
+ * @param \WP_Post|int|null $post Post object.
  *
- * @return string url
+ * @return string|false The transcript URL, or false when there is no post.
  */
 function get_transcript_link_from_post( $post = null ) {
 	$post = get_post( $post );
@@ -128,9 +132,9 @@ function get_transcript_link_from_post( $post = null ) {
 /**
  * Adds <time> element to allowed html.
  *
- * @param array[] $html Allowed HTML tags.
- * @param string  $context Context name.
- * @return array[] html
+ * @param array<string, array<string, mixed>> $html Allowed HTML tags.
+ * @param string                              $context Context name.
+ * @return array<string, array<string, mixed>> html
  */
 function allow_time_element( $html, $context ) {
 	if ( 'post' !== $context ) {

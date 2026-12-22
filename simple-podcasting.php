@@ -17,6 +17,10 @@
 
 namespace tenup_podcasting;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Get the minimum version of PHP required by this plugin.
  *
@@ -93,7 +97,7 @@ endpoints\externalurl\setup();
  */
 function activate_plugin() {
 	create_podcasts_taxonomy();
-	\flush_rewrite_rules();
+	\flush_rewrite_rules(); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- Adds the show feed rewrite rules on activation.
 
 	$terms = get_terms(
 		array(
@@ -147,6 +151,7 @@ function podcasting_is_enabled() {
  * Enqueue admin scripts and styles on the term and term edit screens.
  *
  * @param  string $hook_suffix The $hook_suffix for the current admin page.
+ * @return void
  */
 function podcasting_edit_term_enqueues( $hook_suffix ) {
 	$screens = array(
@@ -216,6 +221,7 @@ add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\podcasting_edit_term_enqu
  * @param \WP_Query $query The query being parsed.
  *
  * @uses includes/customize-feed.php
+ * @return void
  */
 function custom_feed( \WP_Query $query ) {
 	if ( is_admin() || ! podcasting_is_enabled() ) {
@@ -244,6 +250,7 @@ add_action( 'parse_query', __NAMESPACE__ . '\custom_feed', 10, 1 );
  * Initialize the edit screen if podcasting is enabled.
  *
  * @uses includes/post-meta-box.php
+ * @return void
  */
 function setup_edit_screen() {
 	if ( podcasting_is_enabled() ) {
@@ -254,12 +261,14 @@ add_action( 'admin_init', __NAMESPACE__ . '\setup_edit_screen' );
 
 /**
  * Registers block assets for Podcast block.
+ *
+ * @return void
  */
 function register_podcast_block_assets() {
-	$block_asset = [
+	$block_asset = array(
 		'version'      => PODCASTING_VERSION,
-		'dependencies' => [],
-	];
+		'dependencies' => array(),
+	);
 	if ( file_exists( PODCASTING_PATH . 'dist/podcast.asset.php' ) ) {
 		$block_asset = require PODCASTING_PATH . 'dist/podcast.asset.php';
 	}
@@ -278,12 +287,14 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\register_podcast_block_asset
 
 /**
  * Registers block assets for Podcast block in admin.
+ *
+ * @return void
  */
 function register_podcast_block_assets_admin() {
-	$block_asset = [
+	$block_asset = array(
 		'version'      => PODCASTING_VERSION,
-		'dependencies' => [],
-	];
+		'dependencies' => array(),
+	);
 	if ( file_exists( PODCASTING_PATH . 'dist/podcast.asset.php' ) ) {
 		$block_asset = require PODCASTING_PATH . 'dist/podcast.asset.php';
 	}
@@ -302,6 +313,8 @@ add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\register_podcast_block_as
 
 /**
  * Registers block assets for Latest Episode.
+ *
+ * @return void
  */
 function register_latest_episode_assets() {
 	if ( ! file_exists( PODCASTING_PATH . 'dist/latest-episode.asset.php' ) ) {
@@ -324,6 +337,8 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\register_latest_episode_asse
 
 /**
  * Registers block assets for Latest Episode in admin.
+ *
+ * @return void
  */
 function register_latest_episode_assets_admin() {
 	if ( ! file_exists( PODCASTING_PATH . 'dist/latest-episode.asset.php' ) ) {

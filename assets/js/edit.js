@@ -492,7 +492,13 @@ function Edit( props ) {
 					</p>
 					<PanelRow className="cover-art-container">
 						{ featuredImageUrl && (
-							<img src={ featuredImageUrl } alt="Cover Image" />
+							<img
+								src={ featuredImageUrl }
+								alt={ __(
+									'Episode cover art',
+									'simple-podcasting'
+								) }
+							/>
 						) }
 
 						<MediaUploadCheck>

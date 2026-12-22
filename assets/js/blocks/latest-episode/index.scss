@@ -6,7 +6,7 @@
 	overflow: hidden;
 	position: relative;
 
-	& .wp-block-post-featured-image {
+	.wp-block-post-featured-image {
 		height: 100%;
 		object-fit: fill;
 		object-position: center;
@@ -36,12 +36,12 @@
 		padding: 3rem;
 	}
 
-	& .wp-block-post-excerpt,
-	& .wp-block-post-excerpt__more-text {
+	.wp-block-post-excerpt,
+	.wp-block-post-excerpt__more-text {
 		margin-top: 0.25rem;
 	}
 
-	& .wp-block-post-excerpt__more-link {
+	.wp-block-post-excerpt__more-link {
 		color: #fff;
 	}
 }

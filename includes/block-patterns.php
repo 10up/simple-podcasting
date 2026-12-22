@@ -7,15 +7,21 @@
 
 namespace tenup_podcasting\block_patterns;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Register block and its assets.
+ *
+ * @return void
  */
 function init() {
 	$podcast_terms = get_terms(
-		[
+		array(
 			'taxonomy' => PODCASTING_TAXONOMY_NAME,
 			'fields'   => 'ids',
-		]
+		)
 	);
 
 	if ( empty( $podcast_terms ) ) {
@@ -27,7 +33,7 @@ function init() {
 		array(
 			'title'       => __( 'Podcast Grid', 'simple-podcasting' ),
 			'description' => _x( 'Podcast Grid', 'This block pattern is used to display podcast in a grid structure.', 'simple-podcasting' ),
-			'categories'  => [ 'query' ],
+			'categories'  => array( 'query' ),
 			'content'     => '<!-- wp:query {"query":{"perPage":3,"taxQuery":{"podcasting_podcasts":[' . implode( ',', $podcast_terms ) . ']},"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false},"displayLayout":{"type":"flex","columns":3}} -->
 				<div class="wp-block-query">
 					<!-- wp:post-template -->
