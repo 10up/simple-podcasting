@@ -4,6 +4,8 @@
  * Plugin URI:        https://github.com/10up/simple-podcasting
  * Description:       Easily set up multiple podcast feeds using built-in WordPress posts. Includes a podcast block for the new WordPress editor.
  * Version:           2.2.0
+ * Requires at least: 7.0
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        http://10up.com/
  * License:           GPLv2 or later
